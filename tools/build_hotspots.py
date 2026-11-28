@@ -105,14 +105,29 @@ TOWN = re.compile(
     r"(?<!Beamten )(?<!Kollegen )"
     r"\b(?:in|bei|nahe|Ortslage|OL|Ortsdurchfahrt|Ortschaft|zwischen|und|Gemeinde|Stadtgebiet|Ortsteil|"
     r"Anschlussstelle|AS|Ausfahrt)\s+"
-    r"([A-ZÄÖÜ][a-zäöüß]+(?:[\-][A-ZÄÖÜa-zäöüß]+)*(?:\s(?:am|an der|im|bei|ob der)\s[A-ZÄÖÜ][a-zäöüß\-]+)?)")
+    r"((?:(?:Bad|Sankt|St\.|Neu|Alt|Groß|Klein|Hohen|Ober|Unter)\s)?"
+    r"[A-ZÄÖÜ][a-zäöüß]+(?:[\-][A-ZÄÖÜa-zäöüß]+)*(?:\s(?:am|an der|im|bei|ob der|in der)\s[A-ZÄÖÜ][a-zäöüß\-]+)?)")
 TOWN_BAD = {"Höhe", "Fahrtrichtung", "Richtung", "Zeit", "Folge", "Summe", "Bereich", "Montag", "Dienstag", "Mittwoch",
             "Donnerstag", "Freitag", "Samstag", "Sonntag", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
             "August", "September", "Oktober", "November", "Dezember", "Verbindung", "Kontrolle", "Kontrollen",
             "Zusammenarbeit", "Abhängigkeit", "Anwesenheit", "Polizei", "Stadt", "Landkreis", "Kreis", "Ort",
             "Ortslage", "Tempo", "Innerorts", "Außerorts", "Straße", "Fahrzeug", "Fahrzeugen", "Einmündung",
             "Kreuzung", "Kreisverkehr", "Anschlussstelle", "Autobahn", "Raser", "Messung", "Messungen", "Tatort",
-            "Gegenrichtung", "Ihrem", "Ihren", "Ihrer", "Rahmen", "Form"}
+            "Gegenrichtung", "Ihrem", "Ihren", "Ihrer", "Rahmen", "Form", "Bad", "Beamte", "Beamten",
+            "Polizeibeamte", "Polizeibeamten", "Zeugen", "Verkehrsteilnehmer", "Autofahrer", "Fahrer",
+            "Fahrerin", "Pkw", "Lkw", "Motorrad", "Höhe", "Nähe", "Kurve", "Gefahr", "Folgen", "Schule"}
+
+
+PREFIX = {"Bad", "Sankt", "St.", "Neu", "Alt", "Groß", "Klein", "Hohen", "Ober", "Unter"}
+
+
+def town_ok(t):
+    w = t.split()
+    if not w or t in TOWN_BAD or len(t) <= 2:
+        return False
+    if w[0] in PREFIX and len(w) > 1:
+        return w[1] not in TOWN_BAD
+    return w[0] not in TOWN_BAD
 
 
 def norm_ref(kind, num):
@@ -189,7 +204,7 @@ def extract(title, body, pub):
         else:
             base = dt.date.fromisoformat(pub) if pub else dt.date.today()
             until = (base + dt.timedelta(days=7)).isoformat()
-    all_towns = [t for t in TOWN.findall(text) if t.split()[0] not in TOWN_BAD and len(t) > 2]
+    all_towns = [t for t in TOWN.findall(text) if town_ok(t)]
     out = []
     # Satzweise auswerten: Ort + Straße stehen meist im selben Satz
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])|\n+", text)
@@ -204,7 +219,7 @@ def extract(title, body, pub):
         if not refs and not names:
             continue
         towns = [t for t in LINETOWN.findall("\n" + ctx) if t not in TOWN_BAD]
-        towns += [t for t in TOWN.findall(ctx) if t.split()[0] not in TOWN_BAD and len(t) > 2]
+        towns += [t for t in TOWN.findall(ctx) if town_ok(t)]
         for t in all_towns:
             if t not in towns:
                 towns.append(t)
@@ -376,6 +391,8 @@ def update_presse(backfill_pages, max_articles, budget_min):
         if n % 25 == 0:
             write_hot(items, seen, geo)
             log(n, "Meldungen ausgewertet,", added, "Treffer")
+    # offensichtlich falsche Orte entfernen
+    items = [i for i in items if i.get("town", "") not in TOWN_BAD]
     # abgelaufene Ankündigungen entfernen
     today = dt.date.today().isoformat()
     limit_day = (dt.date.today() - dt.timedelta(days=14)).isoformat()
