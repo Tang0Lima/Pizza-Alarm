@@ -2,7 +2,7 @@ name: Hotspot-Daten
 
 on:
   schedule:
-    - cron: "23 */4 * * *"   # alle 4 Stunden Polizeimeldungen
+    - cron: "23 */2 * * *"   # alle 2 Stunden Polizeimeldungen
   workflow_dispatch:
     inputs:
       backfill:

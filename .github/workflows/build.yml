@@ -41,12 +41,18 @@ jobs:
           fi
 
       - name: Signatur einrichten
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Secret KEYSTORE_PASSWORD fehlt (Settings → Secrets and variables → Actions)"
+            exit 1
+          fi
           cat > android/key.properties <<KEY
-          storePassword=U0Xgj7kaAQzONi9oU1vLqDHA
-          keyPassword=U0Xgj7kaAQzONi9oU1vLqDHA
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEYSTORE_PASSWORD
           keyAlias=pizzaalarm
-          storeFile=../../keystore/pizza-alarm.jks
+          storeFile=../../keystore/pizza-alarm-release.jks
           KEY
 
       - run: flutter pub get

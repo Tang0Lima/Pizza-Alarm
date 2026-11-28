@@ -20,12 +20,10 @@ Android-App (Flutter + nativer Kotlin-Dienst): Blitzer-, Tempo- und Stauwarner f
 |---|---|---|
 | Feste Blitzer, Rotlicht, Abschnittskontrollen | OpenStreetMap (Overpass), ODbL | in der App, automatisch alle 14 Tage |
 | Tempolimits, Straßennamen | OpenStreetMap (Overpass), live während der Fahrt | laufend |
-| Bekannte/angekündigte Messstellen | Polizei-Pressemeldungen (presseportal.de), ausgewertet von `tools/build_hotspots.py` | GitHub Action alle 4 h → `data/hotspots.json` |
+| Bekannte/angekündigte Messstellen | Polizei-Pressemeldungen (presseportal.de), ausgewertet von `tools/build_hotspots.py` | GitHub Action alle 2 h → `data/hotspots.json` |
 | Gefahrenstellen | Unfallatlas (© Statistische Ämter des Bundes und der Länder, dl-de/by-2-0) | GitHub Action monatlich → `data/gefahrenstellen.json` |
 | Stau Autobahn | verkehr.autobahn.de | alle 3 min |
 | Routing / Suche | OSRM Demo-Server / Photon (komoot) | – |
-
-Ist das Repo privat, braucht die App für `data/` einen GitHub-Token (Einstellungen → Daten).
 
 Erstaufbau der Hotspots: Actions → „Hotspot-Daten“ → Run workflow mit `backfill = 30`.
 
@@ -33,4 +31,6 @@ Erstaufbau der Hotspots: Actions → „Hotspot-Daten“ → Run workflow mit `b
 In Deutschland ist die Nutzung von Blitzerwarnern während der Fahrt verboten (§ 23 Abs. 1c StVO, 75 € + 1 Punkt, auch über das Handy von Mitfahrern). Die App sagt Blitzer deshalb standardmäßig nur in Ländern an, in denen das erlaubt ist. Alle Angaben ohne Gewähr.
 
 ## Build
+Signatur: Passwort des Keystores liegt im Actions-Secret `KEYSTORE_PASSWORD`.
+
 GitHub Actions baut bei jedem Push auf `main` eine signierte APK und veröffentlicht sie als Release (`v1.0.<Lauf>`). Updates per Obtainium.
