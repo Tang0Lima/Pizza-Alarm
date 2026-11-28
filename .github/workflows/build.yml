@@ -1,0 +1,67 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "tools/**"
+      - ".github/workflows/hotspots.yml"
+      - "*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: stable
+          cache: true
+
+      - name: Gradle-Wrapper ergänzen
+        run: |
+          if [ ! -f android/gradlew ]; then
+            flutter create --platforms=android --org de.tang0lima --project-name pizza_alarm /tmp/skel
+            cp /tmp/skel/android/gradlew /tmp/skel/android/gradlew.bat android/
+            mkdir -p android/gradle/wrapper
+            cp /tmp/skel/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/
+            chmod +x android/gradlew
+          fi
+
+      - name: Signatur einrichten
+        run: |
+          cat > android/key.properties <<KEY
+          storePassword=U0Xgj7kaAQzONi9oU1vLqDHA
+          keyPassword=U0Xgj7kaAQzONi9oU1vLqDHA
+          keyAlias=pizzaalarm
+          storeFile=../../keystore/pizza-alarm.jks
+          KEY
+
+      - run: flutter pub get
+
+      - name: Analyse (nur Info)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
+
+      - name: APK bauen
+        run: flutter build apk --release --build-name=1.0.${{ github.run_number }} --build-number=${{ github.run_number }}
+
+      - name: APK umbenennen
+        run: mv build/app/outputs/flutter-apk/app-release.apk pizza-alarm-v1.0.${{ github.run_number }}.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Pizza-Alarm v1.0.${{ github.run_number }}
+          files: pizza-alarm-v1.0.${{ github.run_number }}.apk

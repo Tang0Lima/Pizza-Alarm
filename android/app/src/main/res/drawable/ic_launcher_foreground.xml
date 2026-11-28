@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Käse (Pizzastück als Warndreieck, Spitze unten) -->
+    <path android:fillColor="#FFC93C"
+        android:pathData="M30,36 L78,36 L54,82 Z" />
+    <!-- Rand -->
+    <path android:fillColor="#C8782F"
+        android:pathData="M27,30 Q54,24 81,30 L79,38 Q54,33 29,38 Z" />
+    <!-- Salami -->
+    <path android:fillColor="#D7263D"
+        android:pathData="M40,44 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path android:fillColor="#D7263D"
+        android:pathData="M66,45 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path android:fillColor="#D7263D"
+        android:pathData="M54,70 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <!-- Blitz -->
+    <path android:fillColor="#FFFFFF" android:strokeColor="#1E1E24" android:strokeWidth="1.2"
+        android:pathData="M57,40 L47,56 L53,56 L49,68 L61,51 L55,51 Z" />
+</vector>

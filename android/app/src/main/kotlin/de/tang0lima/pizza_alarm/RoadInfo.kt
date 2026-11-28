@@ -1,0 +1,186 @@
+package de.tang0lima.pizza_alarm
+
+import org.json.JSONObject
+import java.util.concurrent.Executors
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.sin
+
+/**
+ * Ermittelt Straße und erlaubte Geschwindigkeit aus OpenStreetMap.
+ * Lädt dazu einen Kartenausschnitt (ca. 3 × 3 km, in Fahrtrichtung versetzt)
+ * und ordnet die Position dem passenden Straßenabschnitt zu.
+ */
+class RoadInfo {
+    data class Way(
+        val lat: DoubleArray, val lon: DoubleArray,
+        val fwd: Int, val bwd: Int,        // Limit vorwärts/rückwärts (0 unbekannt, -2 frei, 7 Schritt)
+        val name: String, val ref: String, val highway: String, val oneway: Int
+    )
+
+    data class Match(val limit: Int, val name: String, val ref: String, val highway: String)
+
+    private val exec = Executors.newSingleThreadExecutor()
+    @Volatile private var ways: List<Way> = emptyList()
+    @Volatile private var box: DoubleArray? = null // s, w, n, e
+    @Volatile private var fetching = false
+    private var lastFetch = 0L
+    private var lastError = 0L
+    var country: String? = null
+
+    private var current: Match? = null
+    private var candidate: Match? = null
+    private var candidateHits = 0
+
+    fun update(lat: Double, lon: Double, heading: Double) {
+        val b = box
+        val now = System.currentTimeMillis()
+        val inside = b != null &&
+            lat > b[0] + MARGIN && lat < b[2] - MARGIN &&
+            lon > b[1] + MARGIN / cos(Math.toRadians(lat)) && lon < b[3] - MARGIN / cos(Math.toRadians(lat))
+        if (inside || fetching) return
+        if (now - lastFetch < 15000) return
+        if (now - lastError < 45000) return
+        fetching = true
+        lastFetch = now
+        // Ausschnitt in Fahrtrichtung versetzen
+        val off = if (heading.isNaN()) 0.0 else 0.009
+        val cLat = lat + off * cos(Math.toRadians(if (heading.isNaN()) 0.0 else heading))
+        val cLon = lon + off * sin(Math.toRadians(if (heading.isNaN()) 0.0 else heading)) / cos(Math.toRadians(lat))
+        val hLat = 0.0145
+        val hLon = 0.0145 / cos(Math.toRadians(lat))
+        val nb = doubleArrayOf(cLat - hLat, cLon - hLon, cLat + hLat, cLon + hLon)
+        exec.execute {
+            try {
+                val q = """
+                    [out:json][timeout:25];
+                    way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$"](${nb[0]},${nb[1]},${nb[2]},${nb[3]});
+                    out tags geom;
+                """.trimIndent()
+                val o = JSONObject(Http.overpass(q, 30000))
+                ways = parse(o)
+                box = nb
+            } catch (_: Exception) {
+                lastError = System.currentTimeMillis()
+            } finally {
+                fetching = false
+            }
+        }
+    }
+
+    private fun parse(o: JSONObject): List<Way> {
+        val out = ArrayList<Way>()
+        val els = o.getJSONArray("elements")
+        for (i in 0 until els.length()) {
+            val e = els.getJSONObject(i)
+            val g = e.optJSONArray("geometry") ?: continue
+            val t = e.optJSONObject("tags") ?: JSONObject()
+            val n = g.length()
+            if (n < 2) continue
+            val la = DoubleArray(n)
+            val lo = DoubleArray(n)
+            for (k in 0 until n) {
+                val p = g.getJSONObject(k)
+                la[k] = p.getDouble("lat"); lo[k] = p.getDouble("lon")
+            }
+            val hw = t.optString("highway")
+            val base = limitOf(t, "maxspeed", hw)
+            val f = limitOf(t, "maxspeed:forward", hw).let { if (it == 0) base else it }
+            val b = limitOf(t, "maxspeed:backward", hw).let { if (it == 0) base else it }
+            val ow = when (t.optString("oneway")) {
+                "yes", "true", "1" -> 1
+                "-1", "reverse" -> -1
+                else -> if (hw == "motorway" || hw == "motorway_link" || t.optString("junction") == "roundabout") 1 else 0
+            }
+            out.add(Way(la, lo, f, b, t.optString("name"), t.optString("ref"), hw, ow))
+        }
+        return out
+    }
+
+    private fun limitOf(t: JSONObject, key: String, hw: String): Int {
+        val v = t.optString(key, "").trim().lowercase()
+        if (v.isNotEmpty()) return parse(v)
+        if (key != "maxspeed") return 0
+        // Ersatz: implizite Angaben
+        for (k in listOf("maxspeed:type", "source:maxspeed", "zone:maxspeed", "zone:traffic")) {
+            val z = t.optString(k, "").trim().lowercase()
+            if (z.isNotEmpty()) {
+                val p = parse(z)
+                if (p != 0) return p
+            }
+        }
+        if (hw == "living_street") return 7
+        if (hw == "motorway") return when (country) {
+            "AT" -> 130; "CH" -> 120; "IT" -> 130
+            else -> -2
+        }
+        return 0
+    }
+
+    private fun parse(v: String): Int {
+        Regex("(\\d{1,3})").find(v)?.let {
+            val n = it.groupValues[1].toInt()
+            return if (v.contains("mph")) (n * 1.609).toInt() else n
+        }
+        return when {
+            v == "none" -> -2
+            v == "walk" || v.endsWith("walk") || v.endsWith("living_street") -> 7
+            v.endsWith(":urban") -> 50
+            v.endsWith(":rural") -> if (v.startsWith("ch")) 80 else 100
+            v.endsWith(":motorway") -> when {
+                v.startsWith("de") -> -2
+                v.startsWith("ch") -> 120
+                else -> 130
+            }
+            v.endsWith(":trunk") || v.endsWith(":expressway") -> 100
+            else -> 0
+        }
+    }
+
+    /** Ordnet die Position einem Straßenabschnitt zu (mit etwas Glättung). */
+    fun match(lat: Double, lon: Double, heading: Double, accuracy: Float): Match? {
+        val ws = ways
+        if (ws.isEmpty()) return current
+        var best: Match? = null
+        var bestScore = Double.MAX_VALUE
+        val maxDist = 18.0 + min(accuracy.toDouble(), 30.0)
+        for (w in ws) {
+            for (k in 0 until w.lat.size - 1) {
+                // grobe Vorauswahl
+                if (Math.abs(w.lat[k] - lat) > 0.003 && Math.abs(w.lat[k + 1] - lat) > 0.003) continue
+                val (dist, _) = Geo.distToSegment(lat, lon, w.lat[k], w.lon[k], w.lat[k + 1], w.lon[k + 1])
+                if (dist > maxDist) continue
+                var score = dist
+                var limit = w.fwd
+                if (!heading.isNaN()) {
+                    val sb = Geo.bearing(w.lat[k], w.lon[k], w.lat[k + 1], w.lon[k + 1])
+                    val diff = Geo.angleDiff(heading, sb)
+                    val forward = diff < 90
+                    if (w.oneway == 1 && !forward) score += 40
+                    if (w.oneway == -1 && forward) score += 40
+                    limit = if (forward) w.fwd else w.bwd
+                    score += min(diff, 180 - diff) * 0.6
+                }
+                if (score < bestScore) {
+                    bestScore = score
+                    best = Match(limit, w.name, w.ref, w.highway)
+                }
+            }
+        }
+        if (best == null) return current
+        // Glättung: Wechsel erst nach zwei gleichen Treffern
+        if (current == null || best == current) {
+            current = best; candidate = null; candidateHits = 0
+        } else if (best == candidate) {
+            candidateHits++
+            if (candidateHits >= 2) { current = best; candidate = null; candidateHits = 0 }
+        } else {
+            candidate = best; candidateHits = 1
+        }
+        return current
+    }
+
+    companion object {
+        private const val MARGIN = 0.0045 // ca. 500 m
+    }
+}

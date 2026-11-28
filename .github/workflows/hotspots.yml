@@ -1,0 +1,51 @@
+name: Hotspot-Daten
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"   # alle 4 Stunden Polizeimeldungen
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "Rückblick: Seiten je Themenliste (z. B. 30 für den Erstaufbau)"
+        default: "0"
+      max_articles:
+        description: "Höchstens so viele Meldungen pro Lauf auswerten"
+        default: "400"
+      unfall:
+        description: "Unfallatlas neu berechnen (auto/yes/no)"
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hotspots
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Daten bauen
+        run: |
+          python tools/build_hotspots.py \
+            --backfill "${{ github.event.inputs.backfill || '0' }}" \
+            --max-articles "${{ github.event.inputs.max_articles || '400' }}" \
+            --unfall "${{ github.event.inputs.unfall || 'auto' }}"
+      - name: Änderungen speichern
+        run: |
+          git config user.name "pizza-alarm-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen"
+          else
+            git commit -m "Hotspot-Daten aktualisiert"
+            git pull --rebase origin main || true
+            git push
+          fi
