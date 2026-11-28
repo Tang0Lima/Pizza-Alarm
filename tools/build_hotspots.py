@@ -78,9 +78,9 @@ def save(path, obj, compact=False):
 # Presseportal
 # --------------------------------------------------------------------------
 
-FEEDS = [PP + "/rss/polizei.rss2"] + [PP + "/rss/polizei/laender_%d.rss2" % i for i in range(1, 17)]
+FEEDS = [PP + "/rss/polizei.rss2"]
 TOPICS = ["Geschwindigkeitskontrolle", "Geschwindigkeitsmessung", "Geschwindigkeitsüberwachung",
-          "Radarkontrolle", "Verkehrskontrolle", "Raser", "Tempokontrolle"]
+          "Verkehrskontrolle", "Raser"]
 
 KEY = re.compile(
     r"Geschwindigkeits(?:kontroll|mess|überwach|überschreit)|Radar(?:kontroll|mess|wagen|falle)|"
@@ -297,45 +297,42 @@ class Geocoder:
         self.cache[key] = res
         return res
 
-    def road(self, ref, name, lat, lon):
-        key = "r:%s|%s|%.3f|%.3f" % (ref, name, lat, lon)
+    def road(self, ref, name, town, lat, lon):
+        """Straße im Ort suchen (Nominatim). Liefert Position oder None."""
+        key = "r:%s|%s|%s" % (ref, name, town)
         if key in self.cache:
             return self.cache[key]
-        if ref:
-            k, n = ref.split(" ", 1)
-            sel = '["ref"~"(^|;)\\\\s*%s\\\\s?%s(;|$)"]' % (re.escape(k), re.escape(n))
-            radius = 8000
-        else:
-            sel = '["name"="%s"]' % name.replace('"', '')
-            radius = 6000
-        q = '[out:json][timeout:25];way["highway"]%s(around:%d,%f,%f);out center 30;' % (sel, radius, lat, lon)
         res = None
-        for srv in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
-            try:
-                j = json.loads(fetch(srv, data=urllib.parse.urlencode({"data": q}).encode(), timeout=60))
-                best = None
-                for e in j.get("elements", []):
-                    c = e.get("center")
-                    if not c:
-                        continue
-                    d = (c["lat"] - lat) ** 2 + ((c["lon"] - lon) * 0.65) ** 2
-                    if best is None or d < best[0]:
-                        best = (d, c["lat"], c["lon"])
-                if best:
-                    res = [round(best[1], 6), round(best[2], 6)]
-                break
-            except Exception as e:
-                log("Overpass", e)
-                time.sleep(3)
+        if name:
+            params = {"street": name, "city": town, "countrycodes": "de"}
+        else:
+            params = {"q": "%s, %s" % (ref, town), "countrycodes": "de"}
+        params.update({"format": "json", "limit": 5, "accept-language": "de"})
+        self._wait()
+        try:
+            j = json.loads(fetch("https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(params), timeout=30))
+            best = None
+            for e in j:
+                if e.get("class") not in ("highway", "place") and ref:
+                    continue
+                la, lo = float(e["lat"]), float(e["lon"])
+                d = (la - lat) ** 2 + ((lo - lon) * 0.65) ** 2
+                if d > 0.15 ** 2:
+                    continue  # zu weit vom Ort weg
+                if best is None or d < best[0]:
+                    best = (d, la, lo)
+            if best:
+                res = [round(best[1], 6), round(best[2], 6)]
+        except Exception as e:
+            log("Nominatim Straße", params, e)
         self.cache[key] = res
-        time.sleep(1.0)
         return res
 
     def save(self):
         save(GEO, self.cache, compact=True)
 
 
-def update_presse(backfill_pages, max_articles):
+def update_presse(backfill_pages, max_articles, budget_min):
     hot = load(HOT, {"items": []})
     items = hot.get("items", [])
     seen = set(load(SEEN, []))
@@ -343,14 +340,18 @@ def update_presse(backfill_pages, max_articles):
     links = collect_links(backfill_pages, seen)
     log(len(links), "neue Meldungen")
     added = 0
+    t0 = time.time()
     for n, path in enumerate(links[:max_articles]):
-        seen.add(path)
+        if time.time() - t0 > budget_min * 60:
+            log("Zeitbudget erreicht nach", n, "Meldungen – Rest beim nächsten Lauf")
+            break
         try:
             h = fetch(PP + path, timeout=30)
         except Exception as e:
             log("Artikel", path, e)
             continue
-        time.sleep(0.7)
+        seen.add(path)
+        time.sleep(0.5)
         title, body, pub = parse_article(h)
         cands = extract(title, body, pub)
         if not cands:
@@ -362,28 +363,35 @@ def update_presse(backfill_pages, max_articles):
                 tp = geo.town(t, region if t != region else "")
                 if not tp:
                     continue
-                pos = geo.road(c["ref"], c["name"], tp[0], tp[1])
-                if pos:
-                    c["town"] = t
-                    break
+                c["town"] = t
+                pos = geo.road(c["ref"], c["name"], t, tp[0], tp[1])
+                c["prec"] = "street" if pos else "town"
+                if not pos:
+                    pos = tp  # Ortsmitte – App gleicht dann über Straßenname/-nummer ab
+                break
             if not pos:
                 continue
             merge(items, c, pos, pub, PP + path)
             added += 1
-        if n % 20 == 0:
-            geo.save()
+        if n % 25 == 0:
+            write_hot(items, seen, geo)
+            log(n, "Meldungen ausgewertet,", added, "Treffer")
     # abgelaufene Ankündigungen entfernen
     today = dt.date.today().isoformat()
     limit_day = (dt.date.today() - dt.timedelta(days=14)).isoformat()
     items = [i for i in items if not (i.get("type") == "angekuendigt" and i.get("until", today) < limit_day)]
+    write_hot(items, seen, geo)
+    log(added, "Treffer übernommen,", len(items), "Hotspots gesamt")
+
+
+def write_hot(items, seen, geo):
     items.sort(key=lambda i: (-i.get("count", 1), i.get("town", "")))
-    hot = {"generated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),
+    hot = {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
            "items": items}
     save(HOT, hot)
     save(SEEN, sorted(seen)[-40000:], compact=True)
     geo.save()
-    log(added, "Treffer übernommen,", len(items), "Hotspots gesamt")
 
 
 def merge(items, c, pos, pub, link):
@@ -400,13 +408,15 @@ def merge(items, c, pos, pub, link):
                 it["links"] = ([link] + it.get("links", []))[:3]
             if pub and pub > it.get("last", ""):
                 it["last"] = pub
+            if c.get("prec") == "street" and it.get("prec") == "town":
+                it["lat"], it["lon"], it["prec"] = pos[0], pos[1], "street"
             if c["limit"] and not it.get("limit"):
                 it["limit"] = c["limit"]
             return
     items.append({
         "lat": pos[0], "lon": pos[1], "ref": c["ref"], "name": c["name"], "town": c.get("town", ""),
         "limit": c["limit"], "count": 1, "first": pub, "last": pub, "type": c["type"],
-        "until": c["until"], "links": [link],
+        "until": c["until"], "links": [link], "prec": c.get("prec", "street"),
     })
 
 
@@ -496,7 +506,7 @@ def update_unfall(years=3, min_count=6, max_cells=20000):
     out = [[round(c[0] / c[2], 5), round(c[1] / c[2], 5), c[2]] for c in cells.values() if c[2] >= min_count]
     out.sort(key=lambda x: -x[2])
     out = out[:max_cells]
-    save(DANGER, {"generated": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"),
+    save(DANGER, {"generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                   "source": "Unfallatlas – © Statistische Ämter des Bundes und der Länder, dl-de/by-2-0",
                   "years": done, "items": out}, compact=True)
     log(len(out), "Gefahrenstellen")
@@ -506,6 +516,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backfill", type=int, default=0, help="Seiten je Themenliste (Rückblick)")
     ap.add_argument("--max-articles", type=int, default=400)
+    ap.add_argument("--budget", type=int, default=40, help="Minuten für Pressemeldungen")
     ap.add_argument("--unfall", choices=["auto", "yes", "no"], default="auto")
     ap.add_argument("--test", help="Textdatei mit einer Meldung testen")
     a = ap.parse_args()
@@ -515,7 +526,7 @@ def main():
         print(json.dumps(extract(title, body, dt.date.today().isoformat()), ensure_ascii=False, indent=1))
         return
     os.makedirs(DATA, exist_ok=True)
-    update_presse(a.backfill, a.max_articles)
+    update_presse(a.backfill, a.max_articles, a.budget)
     do_unfall = a.unfall == "yes"
     if a.unfall == "auto":
         old = load(DANGER, {}).get("generated", "")

@@ -19,7 +19,9 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
   Map<String, dynamic> _perms = {};
   Map<String, dynamic> _info = {};
   Timer? _timer;
-  bool _busyCam = false, _busyHot = false, _starting = false;
+  Timer? _progTimer;
+  Map<String, dynamic> _prog = {};
+  bool _starting = false;
 
   @override
   void initState() {
@@ -29,11 +31,15 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (widget.active) _poll();
     });
+    _progTimer = Timer.periodic(const Duration(milliseconds: 500), (_) {
+      if (widget.active) _pollProgress();
+    });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _progTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -98,28 +104,30 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
   }
 
-  Future<void> _updateCams() async {
-    setState(() => _busyCam = true);
+  bool get _updating => _prog['running'] == true;
+
+  Future<void> _pollProgress() async {
     try {
-      final n = await Native.updateCameras();
-      _snack('$n Blitzer geladen');
-    } catch (e) {
-      _snack('Blitzer-Download fehlgeschlagen: $e');
-    }
-    if (mounted) setState(() => _busyCam = false);
-    _refreshAll();
+      final p = await Native.updateProgress();
+      if (!mounted) return;
+      final wasRunning = _updating;
+      setState(() => _prog = p);
+      if (wasRunning && p['running'] != true && p['done'] == true) {
+        final err = p['error'] as String? ?? '';
+        _snack(err.isEmpty ? 'Fertig: ${p['text']}' : 'Fehler: $err');
+        _refreshAll();
+      }
+    } catch (_) {}
   }
 
-  Future<void> _updateHot() async {
-    setState(() => _busyHot = true);
+  Future<void> _update(String what) async {
+    if (_updating) return;
     try {
-      final err = await Native.updateHotspots();
-      _snack(err.isEmpty ? 'Hotspots aktualisiert' : err);
+      await Native.update(what);
+      setState(() => _prog = {'running': true, 'text': 'Startet …', 'fraction': 0.0});
     } catch (e) {
-      _snack('Fehler: $e');
+      _snack('Download konnte nicht starten: $e');
     }
-    if (mounted) setState(() => _busyHot = false);
-    _refreshAll();
   }
 
   Future<void> _report() async {
@@ -274,7 +282,47 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
               ),
           ],
           const SizedBox(height: 8),
-          Text('Daten', style: t.textTheme.titleMedium),
+          Row(children: [
+            Text('Daten', style: t.textTheme.titleMedium),
+            const Spacer(),
+            TextButton.icon(
+              onPressed: _updating ? null : () => _update('all'),
+              icon: const Icon(Icons.download),
+              label: const Text('Alles aktualisieren'),
+            ),
+          ]),
+          if (_updating)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Expanded(
+                      child: Text(
+                        'Lade Datenbank${_prog['steps'] != null ? ' (${_prog['step']}/${_prog['steps']})' : ''}',
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Text('${(((_prog['fraction'] as num?)?.toDouble() ?? 0) * 100).round()} %'),
+                  ]),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      minHeight: 8,
+                      value: ((_prog['fraction'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0),
+                    ),
+                  ),
+                  if (_prog['stepIndeterminate'] == true) ...[
+                    const SizedBox(height: 4),
+                    const LinearProgressIndicator(minHeight: 2),
+                  ],
+                  const SizedBox(height: 6),
+                  Text(_prog['text'] as String? ?? '', style: t.textTheme.bodySmall),
+                  Text('Läuft auch weiter, wenn du die App schließt.', style: t.textTheme.bodySmall),
+                ]),
+              ),
+            ),
           Card(
             child: Column(children: [
               ListTile(
@@ -282,9 +330,8 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
                 title: Text('${_info['cameras'] ?? 0} feste Blitzer'),
                 subtitle: Text('OpenStreetMap (${_info['camerasCountries'] ?? ''}) · Stand '
                     '${fmtDate((_info['camerasUpdated'] as num?)?.toInt() ?? 0)}'),
-                trailing: _busyCam
-                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
-                    : IconButton(icon: const Icon(Icons.refresh), onPressed: _updateCams),
+                trailing: IconButton(
+                    icon: const Icon(Icons.refresh), onPressed: _updating ? null : () => _update('cameras')),
               ),
               ListTile(
                 leading: const Icon(Icons.local_police),
@@ -295,9 +342,8 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
                       : 'Polizeimeldungen + Unfallatlas · Stand '
                           '${fmtDate((_info['hotspotsUpdated'] as num?)?.toInt() ?? 0)}',
                 ),
-                trailing: _busyHot
-                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
-                    : IconButton(icon: const Icon(Icons.refresh), onPressed: _updateHot),
+                trailing: IconButton(
+                    icon: const Icon(Icons.refresh), onPressed: _updating ? null : () => _update('hotspots')),
               ),
               ListTile(
                 leading: const Icon(Icons.flag),
@@ -310,9 +356,9 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: FilledButton.tonalIcon(
-                onPressed: _busyCam ? null : _updateCams,
+                onPressed: _updating ? null : () => _update('all'),
                 icon: const Icon(Icons.download),
-                label: const Text('Blitzerdaten jetzt laden (dauert ca. 1 Minute)'),
+                label: const Text('Datenbank jetzt laden (dauert ca. 1–2 Minuten)'),
               ),
             ),
         ],

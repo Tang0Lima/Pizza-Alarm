@@ -25,10 +25,9 @@ class Native {
   static Future<void> stop() => _c.invokeMethod('stop');
   static Future<Map<String, dynamic>> status() => _json('status');
   static Future<Map<String, dynamic>> dataInfo() => _json('dataInfo');
-  static Future<int> updateCameras() async => (await _c.invokeMethod<int>('updateCameras')) ?? 0;
-
-  /// Liefert eine Fehlermeldung oder '' bei Erfolg.
-  static Future<String> updateHotspots() async => (await _c.invokeMethod<String>('updateHotspots')) ?? '';
+  /// Startet den Download im Hintergrund: 'all', 'cameras' oder 'hotspots'.
+  static Future<void> update(String what) => _c.invokeMethod('update', what);
+  static Future<Map<String, dynamic>> updateProgress() => _json('updateProgress');
 
   static Future<List<Poi>> query(double s, double w, double n, double e, Set<String> layers, {int max = 3000}) async {
     final l = await _list('query', {'s': s, 'w': w, 'n': n, 'e': e, 'layers': layers.toList(), 'max': max});

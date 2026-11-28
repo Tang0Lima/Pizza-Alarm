@@ -48,13 +48,11 @@ class MainActivity : FlutterActivity() {
                         result.success(st.toString())
                     }
                     "dataInfo" -> result.success(DataStore.info(this).toString())
-                    "updateCameras" -> runBg(result) {
-                        val n = DataStore.updateCameras(this, Settings.load(this).dataCountries())
-                        n
+                    "update" -> {
+                        UpdateService.start(this, call.arguments as String)
+                        result.success(true)
                     }
-                    "updateHotspots" -> runBg(result) {
-                        DataStore.updateHotspots(this, Settings.load(this))
-                    }
+                    "updateProgress" -> result.success(Updater.progress.toString())
                     "query" -> {
                         val a = call.arguments as Map<*, *>
                         @Suppress("UNCHECKED_CAST")

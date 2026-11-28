@@ -21,6 +21,7 @@ data class Poi(
     val count: Int = 1,
     val last: String = "",
     val until: String = "",      // angekündigt bis (yyyy-MM-dd)
+    val approx: Boolean = false, // Position nur Ortsmitte
 ) {
     companion object {
         const val FIXED = 0
@@ -48,6 +49,7 @@ data class Poi(
         .put("limit", limit).put("dir", if (dir.isNaN()) -1.0 else dir)
         .put("country", country).put("name", name).put("ref", ref)
         .put("town", town).put("count", count).put("last", last).put("until", until)
+        .put("approx", approx)
 }
 
 /** Räumlicher Index (Raster 0,05°). */
@@ -144,9 +146,13 @@ object DataStore {
     // ---------------- Blitzer aus OpenStreetMap ----------------
 
     /** Lädt alle Blitzer der gewählten Länder neu. Läuft im Hintergrund-Thread. */
-    fun updateCameras(ctx: Context, countries: List<String>): Int {
+    fun updateCameras(
+        ctx: Context, countries: List<String>,
+        onStep: (Int, String) -> Unit = { _, _ -> }, onBytes: Progress? = null
+    ): Int {
         val all = JSONArray()
-        for (cc in countries) {
+        for ((idx, cc) in countries.withIndex()) {
+            onStep(idx, cc)
             val q = """
                 [out:json][timeout:240];
                 area["ISO3166-1"="$cc"][admin_level=2]->.a;
@@ -157,7 +163,7 @@ object DataStore {
                 node(r);
                 out skel;
             """.trimIndent()
-            val txt = Http.overpass(q, 300000)
+            val txt = Http.overpass(q, 300000, onBytes)
             val pois = parseOverpass(JSONObject(txt), cc)
             for (p in pois) all.put(
                 JSONArray().put(p.id).put(p.lat).put(p.lon).put(p.type).put(p.limit)
@@ -285,16 +291,21 @@ object DataStore {
 
     // ---------------- Hotspots / Gefahrenstellen aus dem Repo ----------------
 
-    fun updateHotspots(ctx: Context, s: Settings): String {
+    fun updateHotspots(
+        ctx: Context, s: Settings,
+        onStep: (Int, String) -> Unit = { _, _ -> }, onBytes: Progress? = null
+    ): String {
         val headers = HashMap<String, String>()
         if (s.githubToken.isNotEmpty()) headers["Authorization"] = "token " + s.githubToken
         val p = Settings.prefs(ctx).edit()
         return try {
-            val h = Http.get(s.hotspotUrl + "/hotspots.json", headers, 60000)
+            onStep(0, "hotspots")
+            val h = Http.get(s.hotspotUrl + "/hotspots.json", headers, 60000, onBytes)
             JSONObject(h) // prüfen
             hotFile(ctx).writeText(h)
             try {
-                val d = Http.get(s.hotspotUrl + "/gefahrenstellen.json", headers, 90000)
+                onStep(1, "dangers")
+                val d = Http.get(s.hotspotUrl + "/gefahrenstellen.json", headers, 90000, onBytes)
                 JSONObject(d)
                 dangerFile(ctx).writeText(d)
             } catch (_: Exception) {
@@ -331,7 +342,7 @@ object DataStore {
                         "h$i", x.getDouble("lat"), x.getDouble("lon"), type, x.optInt("limit"),
                         Double.NaN, "DE", x.optString("name"), x.optString("ref"),
                         x.optString("town"), x.optInt("count", 1), x.optString("last"),
-                        x.optString("until")
+                        x.optString("until"), x.optString("prec") == "town"
                     )
                 )
             }

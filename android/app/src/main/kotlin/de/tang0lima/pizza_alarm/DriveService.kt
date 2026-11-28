@@ -181,18 +181,16 @@ class DriveService : Service(), LocationListener {
         val now = System.currentTimeMillis()
         val camAge = now - p.getLong("camUpdated", 0)
         val hotAge = now - p.getLong("hotUpdated", 0)
-        bg.execute {
-            try {
-                if (camAge > 14L * 86400000 || DataStore.cameras.size == 0) {
-                    DataStore.updateCameras(this, s.dataCountries())
-                }
-            } catch (_: Exception) {
-            }
-            try {
-                if (hotAge > 86400000L) DataStore.updateHotspots(this, s)
-            } catch (_: Exception) {
-            }
+        val camOld = camAge > 14L * 86400000 || DataStore.cameras.size == 0
+        val hotOld = hotAge > 86400000L
+        val what = when {
+            camOld && hotOld -> "all"
+            camOld -> "cameras"
+            hotOld -> "hotspots"
+            else -> return
         }
+        // läuft im Dienst-Prozess, Fortschritt als eigene Benachrichtigung
+        Updater.start(this, what)
     }
 
     // ---------------- Standort ----------------
@@ -337,8 +335,9 @@ class DriveService : Service(), LocationListener {
         // Bekannte / angekündigte Messstellen auf der aktuellen Straße
         if (allowed && moving && (s.warnHotspot || s.warnAnnounced) && (roadName.isNotEmpty() || roadRef.isNotEmpty())) {
             val td = today()
-            for (h in DataStore.hotspots.near(lat, lon, 3500.0)) {
+            for (h in DataStore.hotspots.near(lat, lon, 9000.0)) {
                 if (hinted.containsKey(h.id)) continue
+                if (!h.approx && Geo.dist(lat, lon, h.lat, h.lon) > 3500) continue
                 if (h.type == Poi.ANNOUNCED && (!s.warnAnnounced || (h.until.isNotEmpty() && h.until < td))) continue
                 if (h.type == Poi.HOTSPOT && !s.warnHotspot) continue
                 val same = (h.ref.isNotEmpty() && roadRef.isNotEmpty() && norm(roadRef).contains(norm(h.ref))) ||
