@@ -8,9 +8,22 @@ import android.os.Build
 
 /** Startet/stoppt den Fahrmodus, wenn sich das gewählte Bluetooth-Gerät (z. B. das Auto) verbindet. */
 class BtReceiver : BroadcastReceiver() {
+    /** Merkt sich verbundene Geräte für die Auswahlliste. */
+    private fun remember(ctx: Context, addr: String, dev: BluetoothDevice?) {
+        try {
+            val p = Settings.prefs(ctx)
+            val o = org.json.JSONObject(p.getString("btSeen", "{}") ?: "{}")
+            val name = try { dev?.name } catch (_: SecurityException) { null }
+            val key = addr.uppercase()
+            val old = o.optJSONObject(key)
+            o.put(key, org.json.JSONObject().put("n", name ?: old?.optString("n") ?: addr).put("t", System.currentTimeMillis()))
+            p.edit().putString("btSeen", o.toString()).apply()
+        } catch (_: Exception) {
+        }
+    }
+
     override fun onReceive(ctx: Context, intent: Intent) {
         val s = Settings.load(ctx)
-        if (!s.btAutostart || s.btAddress.isEmpty()) return
         val dev: BluetoothDevice? = if (Build.VERSION.SDK_INT >= 33) {
             intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
         } else {
@@ -18,6 +31,8 @@ class BtReceiver : BroadcastReceiver() {
             intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
         }
         val addr = (try { dev?.address } catch (_: SecurityException) { null }) ?: return
+        if (intent.action == BluetoothDevice.ACTION_ACL_CONNECTED) remember(ctx, addr, dev)
+        if (!s.btAutostart || s.btAddress.isEmpty()) return
         if (!addr.equals(s.btAddress, ignoreCase = true)) return
         when (intent.action) {
             BluetoothDevice.ACTION_ACL_CONNECTED -> {

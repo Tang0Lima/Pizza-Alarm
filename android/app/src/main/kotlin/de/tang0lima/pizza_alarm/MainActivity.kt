@@ -91,6 +91,7 @@ class MainActivity : FlutterActivity() {
                         result.success(true)
                     }
                     "perms" -> result.success(perms().toString())
+                    "minimize" -> { moveTaskToBack(true); result.success(true) }
                     "requestPerm" -> { requestPerm(call.arguments as String); result.success(true) }
                     else -> result.notImplemented()
                 }
@@ -133,12 +134,51 @@ class MainActivity : FlutterActivity() {
     @SuppressLint("MissingPermission")
     private fun bonded(): JSONArray {
         val a = JSONArray()
-        if (Build.VERSION.SDK_INT >= 31 && !has(Manifest.permission.BLUETOOTH_CONNECT)) return a
-        val bm = getSystemService(BLUETOOTH_SERVICE) as BluetoothManager
-        val ad = bm.adapter ?: return a
-        try {
-            for (d in ad.bondedDevices) a.put(JSONObject().put("name", d.name ?: d.address).put("address", d.address))
-        } catch (_: SecurityException) {
+        val seenAddr = HashSet<String>()
+        val seen = try {
+            JSONObject(Settings.prefs(this).getString("btSeen", "{}") ?: "{}")
+        } catch (_: Exception) {
+            JSONObject()
+        }
+        if (Build.VERSION.SDK_INT < 31 || has(Manifest.permission.BLUETOOTH_CONNECT)) {
+            val bm = getSystemService(BLUETOOTH_SERVICE) as BluetoothManager
+            val ad = bm.adapter
+            try {
+                if (ad != null) for (d in ad.bondedDevices) {
+                    val connected = try {
+                        d.javaClass.getMethod("isConnected").invoke(d) as Boolean
+                    } catch (_: Exception) {
+                        false
+                    }
+                    val major = try { d.bluetoothClass?.majorDeviceClass ?: -1 } catch (_: Exception) { -1 }
+                    val kind = when (major) {
+                        android.bluetooth.BluetoothClass.Device.Major.AUDIO_VIDEO -> "audio"
+                        android.bluetooth.BluetoothClass.Device.Major.PHONE -> "phone"
+                        android.bluetooth.BluetoothClass.Device.Major.COMPUTER -> "computer"
+                        android.bluetooth.BluetoothClass.Device.Major.WEARABLE -> "wearable"
+                        else -> "other"
+                    }
+                    seenAddr.add(d.address.uppercase())
+                    a.put(
+                        JSONObject().put("name", d.name ?: d.address).put("address", d.address)
+                            .put("connected", connected).put("kind", kind).put("bonded", true)
+                            .put("lastSeen", seen.optJSONObject(d.address.uppercase())?.optLong("t") ?: 0L)
+                    )
+                }
+            } catch (_: SecurityException) {
+            }
+        }
+        // zusätzlich: Geräte, die sich schon einmal verbunden haben (vom Empfänger gemerkt)
+        val it = seen.keys()
+        while (it.hasNext()) {
+            val addr = it.next()
+            if (addr in seenAddr) continue
+            val o = seen.getJSONObject(addr)
+            a.put(
+                JSONObject().put("name", o.optString("n", addr)).put("address", addr)
+                    .put("connected", false).put("kind", "other").put("bonded", false)
+                    .put("lastSeen", o.optLong("t"))
+            )
         }
         return a
     }

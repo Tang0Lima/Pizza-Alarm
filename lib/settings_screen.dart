@@ -19,7 +19,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     a.addListener(_changed);
-    _loadPerms();
+    _loadPerms().then((_) => _loadDevices());
   }
 
   @override
@@ -37,21 +37,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (_) {}
   }
 
-  Future<void> _loadDevices() async {
+  Future<void> _loadDevices({bool ask = false}) async {
     if (_perms['bluetooth'] != true) {
+      if (!ask) return;
       await Native.requestPerm('bluetooth');
-      await Future.delayed(const Duration(seconds: 2));
-      await _loadPerms();
+      // warten, bis der Nutzer den Dialog beantwortet hat
+      for (var i = 0; i < 30 && _perms['bluetooth'] != true; i++) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        await _loadPerms();
+      }
+      if (_perms['bluetooth'] != true) return;
     }
     try {
       final d = await Native.bondedDevices();
+      int rank(dynamic x) => (x['connected'] == true ? 0 : 2) + (x['kind'] == 'audio' ? 0 : 1);
+      d.sort((x, y) {
+        final r = rank(x).compareTo(rank(y));
+        return r != 0 ? r : '${x['name']}'.toLowerCase().compareTo('${y['name']}'.toLowerCase());
+      });
       if (mounted) setState(() => _devices = d);
-      if (d.isEmpty && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-            content: Text('Keine gekoppelten Geräte gefunden (Bluetooth-Berechtigung erteilt?)')));
-      }
     } catch (_) {}
   }
+
+  IconData _btIcon(String kind) => switch (kind) {
+        'audio' => Icons.directions_car,
+        'phone' => Icons.smartphone,
+        'computer' => Icons.laptop,
+        'wearable' => Icons.watch,
+        _ => Icons.bluetooth,
+      };
 
   // ---------- Bausteine ----------
 
@@ -279,6 +293,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // ----------------------------------------------------------------
           _header('Schwebendes Fenster'),
           _switch('overlay', 'Overlay anzeigen', 'Tempo, Limit und Warnungen über allen Apps'),
+          _switch('startMinimized', 'Beim Start in den Overlay-Modus',
+              'Nach „Fahrmodus starten“ geht die App in den Hintergrund, nur das Overlay bleibt sichtbar'),
           _slider('overlayScale', 'Größe', 0.7, 1.6, 9, (v) => '${(v * 100).round()} %'),
           if (_perms['overlay'] != true)
             ListTile(
@@ -296,24 +312,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _header('Automatisch starten (Bluetooth)'),
           _switch('btAutostart', 'Starten, wenn das Auto verbunden ist'),
           ListTile(
-            leading: const Icon(Icons.bluetooth),
-            title: Text(btName.isEmpty ? 'Gerät wählen' : btName),
-            subtitle: Text(a.get<String>('btAddress', '').isEmpty ? 'Noch kein Gerät gewählt' : a.get<String>('btAddress', '')),
-            trailing: TextButton(onPressed: _loadDevices, child: const Text('Liste laden')),
-          ),
-          for (final d in _devices)
-            RadioListTile<String>(
-              dense: true,
-              value: d['address'] as String,
-              groupValue: a.get<String>('btAddress', ''),
-              title: Text(d['name'] as String),
-              subtitle: Text(d['address'] as String),
-              onChanged: (v) {
-                a.set('btAddress', v ?? '');
-                a.set('btName', d['name'] as String);
-                setState(() => _devices = []);
-              },
+            leading: const Icon(Icons.bluetooth_connected),
+            title: Text(btName.isEmpty ? 'Noch kein Gerät gewählt' : 'Gewählt: $btName'),
+            subtitle: const Text('Gekoppelte Geräte aus den Android-Einstellungen'),
+            trailing: IconButton(
+              tooltip: 'Liste aktualisieren',
+              icon: const Icon(Icons.refresh),
+              onPressed: () => _loadDevices(ask: true),
             ),
+          ),
+          if (_perms['bluetooth'] != true)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: FilledButton.tonalIcon(
+                onPressed: () => _loadDevices(ask: true),
+                icon: const Icon(Icons.lock_open),
+                label: const Text('Bluetooth-Berechtigung erteilen und Geräte anzeigen'),
+              ),
+            )
+          else if (_devices.isEmpty)
+            const ListTile(dense: true, title: Text('Keine gekoppelten Geräte gefunden. Ist Bluetooth an?'))
+          else
+            for (final d in _devices)
+              ListTile(
+                dense: true,
+                leading: Icon(_btIcon('${d['kind']}'),
+                    color: d['connected'] == true ? Colors.green : null),
+                title: Text('${d['name']}'),
+                subtitle: Text([
+                  '${d['address']}',
+                  if (d['connected'] == true) 'verbunden',
+                  if (d['bonded'] != true) 'nicht mehr gekoppelt',
+                ].join(' · ')),
+                trailing: a.get<String>('btAddress', '').toUpperCase() == '${d['address']}'.toUpperCase()
+                    ? const Icon(Icons.check_circle, color: Colors.green)
+                    : const Icon(Icons.radio_button_unchecked),
+                onTap: () {
+                  a.set('btAddress', '${d['address']}');
+                  a.set('btName', '${d['name']}');
+                  if (!a.get<bool>('btAutostart', false)) a.set('btAutostart', true);
+                },
+              ),
           _switch('btAutostop', 'Beenden, wenn die Verbindung getrennt wird'),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),

@@ -103,6 +103,7 @@ class Settings(private val o: JSONObject) {
               "countries": {"DE": false, "AT": true, "CH": false, "IT": true, "OTHER": true},
               "dataCountries": ["DE", "AT"],
               "btAutostart": false, "btAddress": "", "btName": "", "btAutostop": true,
+              "startMinimized": true,
               "overlay": true, "overlayScale": 1.0,
               "hotspotUrl": "https://raw.githubusercontent.com/Tang0Lima/Pizza-Alarm/main/data",
               "githubToken": ""

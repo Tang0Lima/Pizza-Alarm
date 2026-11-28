@@ -90,10 +90,17 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
       return;
     }
     setState(() => _starting = true);
+    var ok = false;
     try {
       await Native.start();
+      ok = true;
     } catch (e) {
       _snack('Start fehlgeschlagen: $e');
+    }
+    final a = AppState.I;
+    if (ok && a.get<bool>('startMinimized', true) && a.get<bool>('overlay', true) && _perms['overlay'] == true) {
+      await Future.delayed(const Duration(milliseconds: 700));
+      await Native.minimize();
     }
     await Future.delayed(const Duration(milliseconds: 600));
     if (mounted) setState(() => _starting = false);
@@ -311,6 +318,15 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
             ),
           ),
           const SizedBox(height: 8),
+          if (_running && _perms['overlay'] == true)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: FilledButton.tonalIcon(
+                onPressed: () => Native.minimize(),
+                icon: const Icon(Icons.picture_in_picture_alt),
+                label: const Text('Nur Overlay zeigen'),
+              ),
+            ),
           if (_running)
             OutlinedButton.icon(
               onPressed: _report,

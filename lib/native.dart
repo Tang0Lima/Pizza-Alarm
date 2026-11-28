@@ -45,6 +45,9 @@ class Native {
       _c.invokeMethod('testTone', {'tone': tone, 'stage': stage, 'speech': speech});
   static Future<Map<String, dynamic>> perms() => _json('perms');
   static Future<void> requestPerm(String kind) => _c.invokeMethod('requestPerm', kind);
+
+  /// App in den Hintergrund schicken – sichtbar bleibt nur das Overlay.
+  static Future<void> minimize() => _c.invokeMethod('minimize');
 }
 
 class PoiType {
