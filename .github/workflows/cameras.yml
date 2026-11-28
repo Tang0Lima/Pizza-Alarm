@@ -1,0 +1,43 @@
+name: Blitzer-Daten
+
+on:
+  schedule:
+    - cron: "41 2 * * 1,4"   # Montag und Donnerstag
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: "Länder (leer = alle), z. B. DE AT"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cameras
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Blitzer laden
+        run: python tools/build_cameras.py ${{ github.event.inputs.countries }}
+      - name: Änderungen speichern
+        run: |
+          git config user.name "pizza-alarm-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen"
+          else
+            git commit -m "Blitzer-Daten aktualisiert"
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 10
+            done
+          fi

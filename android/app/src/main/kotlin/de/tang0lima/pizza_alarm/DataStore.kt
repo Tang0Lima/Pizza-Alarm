@@ -148,28 +148,56 @@ object DataStore {
     /** Lädt alle Blitzer der gewählten Länder neu. Läuft im Hintergrund-Thread. */
     fun updateCameras(
         ctx: Context, countries: List<String>,
-        onStep: (Int, String) -> Unit = { _, _ -> }, onBytes: Progress? = null
+        onStep: (Int, String) -> Unit = { _, _ -> }, onBytes: Progress? = null,
+        log: (String) -> Unit = {}
     ): Int {
+        val s = Settings.load(ctx)
         val all = JSONArray()
         for ((idx, cc) in countries.withIndex()) {
             onStep(idx, cc)
-            val q = """
-                [out:json][timeout:240];
-                area["ISO3166-1"="$cc"][admin_level=2]->.a;
-                node["highway"="speed_camera"](area.a);
-                out body;
-                rel["type"="enforcement"](area.a);
-                out body;
-                node(r);
-                out skel;
-            """.trimIndent()
-            val txt = Http.overpass(q, 300000, onBytes)
-            val pois = parseOverpass(JSONObject(txt), cc)
-            for (p in pois) all.put(
-                JSONArray().put(p.id).put(p.lat).put(p.lon).put(p.type).put(p.limit)
-                    .put(if (p.dir.isNaN()) -1.0 else p.dir).put(p.country)
-            )
+            var got: JSONArray? = null
+            // 1. vorbereitete Datei aus dem Repo (schnell, mit Fortschritt)
+            try {
+                log("Lade vorbereitete Datei cameras_$cc.json")
+                val headers = HashMap<String, String>()
+                if (s.githubToken.isNotEmpty()) headers["Authorization"] = "token " + s.githubToken
+                val txt = Http.get(s.hotspotUrl + "/cameras_$cc.json", headers, 60000, onBytes)
+                val a = JSONObject(txt).getJSONArray("items")
+                log("Datei vom ${JSONObject(txt).optString("generated")}: ${a.length()} Einträge")
+                if (a.length() > 0) got = a
+            } catch (e: Http.AbortException) {
+                throw e
+            } catch (e: Exception) {
+                log("Keine vorbereitete Datei (${e.message}) – frage OpenStreetMap direkt")
+            }
+            // 2. Ausweichweg: Overpass direkt
+            if (got == null) {
+                val q = """
+                    [out:json][timeout:240];
+                    area["ISO3166-1"="$cc"][admin_level=2]->.a;
+                    node["highway"="speed_camera"](area.a);
+                    out body;
+                    rel["type"="enforcement"](area.a);
+                    out body;
+                    node(r);
+                    out skel;
+                """.trimIndent()
+                log("Overpass-Abfrage für $cc (Server kann mehrere Minuten rechnen) …")
+                val txt = Http.overpass(q, 300000, onBytes)
+                log("Verarbeite Antwort …")
+                val pois = parseOverpass(JSONObject(txt), cc)
+                val a = JSONArray()
+                for (p in pois) a.put(
+                    JSONArray().put(p.id).put(p.lat).put(p.lon).put(p.type).put(p.limit)
+                        .put(if (p.dir.isNaN()) -1.0 else p.dir).put(p.country)
+                )
+                got = a
+            }
+            val res: JSONArray = got ?: JSONArray()
+            log("$cc: ${res.length()} Blitzer")
+            for (i in 0 until res.length()) all.put(res.get(i))
         }
+        if (all.length() == 0) throw Exception("Keine Blitzer erhalten")
         val o = JSONObject().put("items", all)
         camFile(ctx).writeText(o.toString())
         Settings.prefs(ctx).edit()
@@ -177,6 +205,7 @@ object DataStore {
             .putString("camCountries", countries.joinToString(","))
             .apply()
         synchronized(this) { cameras = loadCameras(ctx) }
+        log("Gespeichert: ${all.length()} Blitzer")
         return all.length()
     }
 

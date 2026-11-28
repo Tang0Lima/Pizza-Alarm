@@ -9,6 +9,15 @@ import java.net.URLEncoder
 typealias Progress = (Long, Long) -> Unit
 
 object Http {
+    /** Protokoll für den Datenbank-Download (null = aus). */
+    @Volatile var logger: ((String) -> Unit)? = null
+    /** Abbruch des laufenden Downloads. */
+    @Volatile var abort = false
+
+    class AbortException : Exception("Abgebrochen")
+
+    private fun log(s: String) { logger?.invoke(s) }
+
     const val UA = "Pizza-Alarm/1.0 (Android; github.com/Tang0Lima/Pizza-Alarm)"
 
     class HttpException(val code: Int, msg: String) : Exception(msg)
@@ -51,7 +60,11 @@ object Http {
     }
 
     private fun read(c: HttpURLConnection, onBytes: Progress? = null): String {
+        val t0 = System.currentTimeMillis()
+        log("→ ${c.requestMethod} ${c.url.host}${c.url.path}")
         val code = c.responseCode
+        log("← HTTP $code nach ${(System.currentTimeMillis() - t0) / 1000} s" +
+            (if (c.contentLengthLong > 0) ", ${c.contentLengthLong / 1000} kB" else ""))
         if (code !in 200..299) {
             throw HttpException(code, "HTTP $code bei ${c.url.host}")
         }
@@ -67,6 +80,7 @@ object Http {
         var lastReport = 0L
         input.use { ins ->
             while (true) {
+                if (abort) throw AbortException()
                 val n = ins.read(buf)
                 if (n < 0) break
                 out.write(buf, 0, n)
@@ -78,6 +92,7 @@ object Http {
             }
         }
         onBytes?.invoke(sum, total)
+        log("✓ ${sum / 1000} kB empfangen in ${(System.currentTimeMillis() - t0) / 1000} s")
         return out.toString("UTF-8")
     }
 
@@ -90,9 +105,13 @@ object Http {
         )
         var last: Exception? = null
         for (s in servers) {
+            if (abort) throw AbortException()
             try {
                 return postForm(s, mapOf("data" to query), timeoutMs, onBytes)
+            } catch (e: AbortException) {
+                throw e
             } catch (e: Exception) {
+                log("✗ ${java.net.URL(s).host}: ${e.message ?: e.javaClass.simpleName}")
                 last = e
             }
         }

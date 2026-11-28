@@ -53,6 +53,7 @@ class MainActivity : FlutterActivity() {
                         result.success(true)
                     }
                     "updateProgress" -> result.success(Updater.progress.toString())
+                    "cancelUpdate" -> { Updater.cancel(); result.success(true) }
                     "query" -> {
                         val a = call.arguments as Map<*, *>
                         @Suppress("UNCHECKED_CAST")

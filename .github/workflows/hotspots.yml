@@ -46,6 +46,8 @@ jobs:
             echo "Keine Änderungen"
           else
             git commit -m "Hotspot-Daten aktualisiert"
-            git pull --rebase origin main || true
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 10
+            done
           fi

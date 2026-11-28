@@ -29,6 +29,25 @@ object Updater {
         private set
 
     private var lastNotify = 0L
+    private var startTime = 0L
+    private val logLines = ArrayList<String>()
+
+    @Synchronized
+    fun log(msg: String) {
+        val sec = (System.currentTimeMillis() - startTime) / 1000
+        logLines.add(String.format(Locale.GERMANY, "%3d:%02d  %s", sec / 60, sec % 60, msg))
+        if (logLines.size > 300) logLines.removeAt(0)
+    }
+
+    @Synchronized
+    fun logJson(): org.json.JSONArray = org.json.JSONArray(logLines)
+
+    fun cancel() {
+        if (running) {
+            Http.abort = true
+            log("Abbruch angefordert …")
+        }
+    }
 
     private val names = mapOf(
         "DE" to "Deutschland", "AT" to "Österreich", "CH" to "Schweiz", "IT" to "Italien",
@@ -66,11 +85,20 @@ object Updater {
     fun start(ctx: Context, what: String, onDone: (() -> Unit)? = null): Boolean {
         if (running) return false
         running = true
+        Http.abort = false
+        synchronized(this) { logLines.clear() }
+        startTime = System.currentTimeMillis()
+        progress = JSONObject().put("running", true).put("fraction", 0.0).put("text", "Startet …")
+            .put("start", startTime).put("log", logJson())
         val app = ctx.applicationContext
         exec.execute {
             try {
+                Http.logger = { log(it) }
+                log("Download gestartet ($what)")
                 run(app, what)
             } finally {
+                Http.logger = null
+                Http.abort = false
                 running = false
                 onDone?.invoke()
             }
@@ -98,6 +126,9 @@ object Updater {
                 .put("label", label).put("bytes", bytes).put("total", total)
                 .put("fraction", frac).put("stepIndeterminate", part < 0)
                 .put("text", if (bytes > 0) "$label · $mb" else label)
+                .put("elapsed", (System.currentTimeMillis() - startTime) / 1000)
+                .put("start", startTime)
+                .put("log", logJson())
             val now = System.currentTimeMillis()
             if (force || now - lastNotify > 700) {
                 lastNotify = now
@@ -118,9 +149,11 @@ object Updater {
                     onStep = { i, cc ->
                         step = i
                         label = "Blitzer ${names[cc] ?: cc}"
+                        log("— Schritt ${i + 1}/$steps: $label")
                         publish(0, -1, true)
                     },
-                    onBytes = { b, t -> publish(b, t) })
+                    onBytes = { b, t -> publish(b, t) },
+                    log = { log(it); publish(0, -1) })
                 summary.add("$n Blitzer")
             }
             if (withHot) {
@@ -129,20 +162,25 @@ object Updater {
                     onStep = { i, k ->
                         step = base + i
                         label = if (k == "hotspots") "Bekannte Messstellen" else "Gefahrenstellen"
+                        log("— Schritt ${step + 1}/$steps: $label")
                         publish(0, -1, true)
                     },
                     onBytes = { b, t -> publish(b, t) })
-                if (err.isNotEmpty()) error = err
+                if (err.isNotEmpty()) { error = err; log("Fehler: $err") }
                 summary.add("${DataStore.hotspots.size} Messstellen")
                 summary.add("${DataStore.dangers.size} Gefahrenstellen")
             }
         } catch (e: Exception) {
             error = e.message ?: e.toString()
+            log("Fehler: $error")
         }
+        log(if (error.isEmpty()) "Fertig: ${summary.joinToString(", ")}" else "Beendet mit Fehler")
 
         val text = if (error.isEmpty()) summary.joinToString(" · ") else "Fehler: $error"
         progress = JSONObject().put("running", false).put("done", true)
             .put("error", error).put("text", text).put("time", System.currentTimeMillis())
+            .put("elapsed", (System.currentTimeMillis() - startTime) / 1000)
+            .put("log", logJson())
         nm.cancel(NOTIF_ID)
         nm.notify(
             NOTIF_ID + 1,

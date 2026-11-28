@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart';
 
 import 'native.dart';
@@ -140,6 +141,87 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
     await Native.addReport(LatLng(lat, lon));
     _snack('Messstelle an deiner Position gespeichert');
     _refreshAll();
+  }
+
+  String _elapsed() {
+    final start = (_prog['start'] as num?)?.toInt();
+    final sec = start != null && _updating
+        ? (DateTime.now().millisecondsSinceEpoch - start) ~/ 1000
+        : ((_prog['elapsed'] as num?)?.toInt() ?? 0);
+    return '${sec ~/ 60}:${(sec % 60).toString().padLeft(2, '0')}';
+  }
+
+  Widget _progressCard(ThemeData t) {
+    final frac = ((_prog['fraction'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 14, 8, 10),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(
+              child: Text(
+                'Lade Datenbank${_prog['steps'] != null ? ' (${_prog['step']}/${_prog['steps']})' : ''}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            Text('${(frac * 100).round()} % · ${_elapsed()}'),
+            IconButton(
+              tooltip: 'Abbrechen',
+              icon: const Icon(Icons.close),
+              onPressed: () => Native.cancelUpdate(),
+            ),
+          ]),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(minHeight: 8, value: frac),
+          ),
+          if (_prog['stepIndeterminate'] == true) ...[
+            const SizedBox(height: 4),
+            const LinearProgressIndicator(minHeight: 2),
+          ],
+          const SizedBox(height: 6),
+          Text(_prog['text'] as String? ?? '', style: t.textTheme.bodySmall),
+          Text('Läuft auch weiter, wenn du die App schließt.', style: t.textTheme.bodySmall),
+        ]),
+      ),
+    );
+  }
+
+  Widget _logCard(ThemeData t) {
+    final lines = ((_prog['log'] as List?) ?? const []).cast<String>();
+    final done = !_updating;
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ExpansionTile(
+        leading: const Icon(Icons.terminal),
+        title: Text(done ? 'Protokoll des letzten Downloads' : 'Protokoll'),
+        subtitle: Text(lines.isEmpty ? '' : lines.last, maxLines: 1, overflow: TextOverflow.ellipsis),
+        children: [
+          Container(
+            height: 260,
+            width: double.infinity,
+            color: Colors.black,
+            child: ListView.builder(
+              reverse: true,
+              padding: const EdgeInsets.all(8),
+              itemCount: lines.length,
+              itemBuilder: (_, i) => SelectableText(
+                lines[lines.length - 1 - i],
+                style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Color(0xFFB9F6CA)),
+              ),
+            ),
+          ),
+          TextButton.icon(
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: lines.join('\n')));
+              _snack('Protokoll kopiert');
+            },
+            icon: const Icon(Icons.copy),
+            label: const Text('Kopieren'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -291,38 +373,8 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
               label: const Text('Alles aktualisieren'),
             ),
           ]),
-          if (_updating)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Row(children: [
-                    Expanded(
-                      child: Text(
-                        'Lade Datenbank${_prog['steps'] != null ? ' (${_prog['step']}/${_prog['steps']})' : ''}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                    Text('${(((_prog['fraction'] as num?)?.toDouble() ?? 0) * 100).round()} %'),
-                  ]),
-                  const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      minHeight: 8,
-                      value: ((_prog['fraction'] as num?)?.toDouble() ?? 0).clamp(0.0, 1.0),
-                    ),
-                  ),
-                  if (_prog['stepIndeterminate'] == true) ...[
-                    const SizedBox(height: 4),
-                    const LinearProgressIndicator(minHeight: 2),
-                  ],
-                  const SizedBox(height: 6),
-                  Text(_prog['text'] as String? ?? '', style: t.textTheme.bodySmall),
-                  Text('Läuft auch weiter, wenn du die App schließt.', style: t.textTheme.bodySmall),
-                ]),
-              ),
-            ),
+          if (_updating) _progressCard(t),
+          if (((_prog['log'] as List?) ?? const []).isNotEmpty) _logCard(t),
           Card(
             child: Column(children: [
               ListTile(

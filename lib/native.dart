@@ -28,6 +28,7 @@ class Native {
   /// Startet den Download im Hintergrund: 'all', 'cameras' oder 'hotspots'.
   static Future<void> update(String what) => _c.invokeMethod('update', what);
   static Future<Map<String, dynamic>> updateProgress() => _json('updateProgress');
+  static Future<void> cancelUpdate() => _c.invokeMethod('cancelUpdate');
 
   static Future<List<Poi>> query(double s, double w, double n, double e, Set<String> layers, {int max = 3000}) async {
     final l = await _list('query', {'s': s, 'w': w, 'n': n, 'e': e, 'layers': layers.toList(), 'max': max});
