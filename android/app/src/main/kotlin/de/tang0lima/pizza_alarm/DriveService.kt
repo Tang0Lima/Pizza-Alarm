@@ -182,7 +182,7 @@ class DriveService : Service(), LocationListener {
         val camAge = now - p.getLong("camUpdated", 0)
         val hotAge = now - p.getLong("hotUpdated", 0)
         val camOld = camAge > 14L * 86400000 || DataStore.cameras.size == 0
-        val hotOld = hotAge > 86400000L
+        val hotOld = hotAge > 3L * 86400000
         val what = when {
             camOld && hotOld -> "all"
             camOld -> "cameras"

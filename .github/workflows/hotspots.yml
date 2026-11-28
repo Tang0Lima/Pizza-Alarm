@@ -2,7 +2,7 @@ name: Hotspot-Daten
 
 on:
   schedule:
-    - cron: "23 */2 * * *"   # alle 2 Stunden Polizeimeldungen
+    - cron: "23 3 */3 * *"   # alle 3 Tage Polizeimeldungen
   workflow_dispatch:
     inputs:
       backfill:
@@ -34,7 +34,7 @@ jobs:
       - name: Daten bauen
         run: |
           python tools/build_hotspots.py \
-            --backfill "${{ github.event.inputs.backfill || '0' }}" \
+            --backfill "${{ github.event.inputs.backfill || '5' }}" \
             --max-articles "${{ github.event.inputs.max_articles || '400' }}" \
             --unfall "${{ github.event.inputs.unfall || 'auto' }}"
       - name: Änderungen speichern

@@ -18,9 +18,9 @@ Android-App (Flutter + nativer Kotlin-Dienst): Blitzer-, Tempo- und Stauwarner f
 ## Datenquellen
 | Daten | Quelle | Aktualisierung |
 |---|---|---|
-| Feste Blitzer, Rotlicht, Abschnittskontrollen | OpenStreetMap (Overpass), ODbL | in der App, automatisch alle 14 Tage |
+| Feste Blitzer, Rotlicht, Abschnittskontrollen | OpenStreetMap (Overpass), ODbL | GitHub Action alle 14 Tage → `data/cameras_<Land>.json`, App lädt automatisch alle 14 Tage |
 | Tempolimits, Straßennamen | OpenStreetMap (Overpass), live während der Fahrt | laufend |
-| Bekannte/angekündigte Messstellen | Polizei-Pressemeldungen (presseportal.de), ausgewertet von `tools/build_hotspots.py` | GitHub Action alle 2 h → `data/hotspots.json` |
+| Bekannte/angekündigte Messstellen | Polizei-Pressemeldungen (presseportal.de), ausgewertet von `tools/build_hotspots.py` | GitHub Action alle 3 Tage → `data/hotspots.json` |
 | Gefahrenstellen | Unfallatlas (© Statistische Ämter des Bundes und der Länder, dl-de/by-2-0) | GitHub Action monatlich → `data/gefahrenstellen.json` |
 | Stau Autobahn | verkehr.autobahn.de | alle 3 min |
 | Routing / Suche | OSRM Demo-Server / Photon (komoot) | – |
