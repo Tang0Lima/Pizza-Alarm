@@ -270,6 +270,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ),
           _switch('vibrate', 'Zusätzlich vibrieren'),
+          _switch('gpsSound', 'Ton bei GPS-Verlust', 'Gong, wenn das GPS-Signal weg ist, Dreiklang, wenn es wieder da ist'),
 
           // ----------------------------------------------------------------
           _header('Tempo'),
@@ -330,29 +331,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 label: const Text('Bluetooth-Berechtigung erteilen und Geräte anzeigen'),
               ),
             )
-          else if (_devices.isEmpty)
-            const ListTile(dense: true, title: Text('Keine gekoppelten Geräte gefunden. Ist Bluetooth an?'))
           else
-            for (final d in _devices)
-              ListTile(
-                dense: true,
-                leading: Icon(_btIcon('${d['kind']}'),
-                    color: d['connected'] == true ? Colors.green : null),
-                title: Text('${d['name']}'),
-                subtitle: Text([
-                  '${d['address']}',
-                  if (d['connected'] == true) 'verbunden',
-                  if (d['bonded'] != true) 'nicht mehr gekoppelt',
-                ].join(' · ')),
-                trailing: a.get<String>('btAddress', '').toUpperCase() == '${d['address']}'.toUpperCase()
-                    ? const Icon(Icons.check_circle, color: Colors.green)
-                    : const Icon(Icons.radio_button_unchecked),
-                onTap: () {
-                  a.set('btAddress', '${d['address']}');
-                  a.set('btName', '${d['name']}');
-                  if (!a.get<bool>('btAutostart', false)) a.set('btAutostart', true);
-                },
-              ),
+            ExpansionTile(
+              leading: const Icon(Icons.devices_other),
+              title: Text('Gespeicherte Geräte (${_devices.length})'),
+              subtitle: const Text('Aufklappen, um ein Gerät zu wählen'),
+              onExpansionChanged: (open) {
+                if (open) _loadDevices();
+              },
+              children: [
+                if (_devices.isEmpty)
+                  const ListTile(dense: true, title: Text('Keine gekoppelten Geräte gefunden. Ist Bluetooth an?'))
+                else
+                  for (final d in _devices)
+                    ListTile(
+                      dense: true,
+                      leading: Icon(_btIcon('${d['kind']}'), color: d['connected'] == true ? Colors.green : null),
+                      title: Text('${d['name']}'),
+                      subtitle: Text([
+                        '${d['address']}',
+                        if (d['connected'] == true) 'verbunden',
+                        if (d['bonded'] != true) 'nicht mehr gekoppelt',
+                      ].join(' · ')),
+                      trailing: a.get<String>('btAddress', '').toUpperCase() == '${d['address']}'.toUpperCase()
+                          ? const Icon(Icons.check_circle, color: Colors.green)
+                          : const Icon(Icons.radio_button_unchecked),
+                      onTap: () {
+                        a.set('btAddress', '${d['address']}');
+                        a.set('btName', '${d['name']}');
+                        if (!a.get<bool>('btAutostart', false)) a.set('btAutostart', true);
+                      },
+                    ),
+              ],
+            ),
           _switch('btAutostop', 'Beenden, wenn die Verbindung getrennt wird'),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),

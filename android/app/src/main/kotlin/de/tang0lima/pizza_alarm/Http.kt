@@ -97,17 +97,25 @@ object Http {
     }
 
     /** Overpass-Abfrage mit Ausweich-Servern. */
+    /** Index des zuletzt funktionierenden Overpass-Servers (wird zuerst gefragt). */
+    @Volatile private var goodServer = 0
+    private val servers = listOf(
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter"
+    )
+
     fun overpass(query: String, timeoutMs: Int = 120000, onBytes: Progress? = null): String {
-        val servers = listOf(
-            "https://overpass-api.de/api/interpreter",
-            "https://overpass.kumi.systems/api/interpreter",
-            "https://overpass.private.coffee/api/interpreter"
-        )
         var last: Exception? = null
-        for (s in servers) {
+        val start = goodServer
+        for (k in servers.indices) {
+            val idx = (start + k) % servers.size
+            val s = servers[idx]
             if (abort) throw AbortException()
             try {
-                return postForm(s, mapOf("data" to query), timeoutMs, onBytes)
+                val r = postForm(s, mapOf("data" to query), timeoutMs, onBytes)
+                goodServer = idx
+                return r
             } catch (e: AbortException) {
                 throw e
             } catch (e: Exception) {

@@ -78,6 +78,8 @@ class DriveService : Service(), LocationListener {
     private var lastCountryCheck = 0L
     private var lastFix = 0L
     private var lastNotif = 0L
+    @Volatile private var geoName = ""
+    private var gpsLostAnnounced = false
 
     // Warnzustand
     private class WarnState(var stage: Int = 0, var lastPlay: Long = 0, var minDist: Double = Double.MAX_VALUE)
@@ -168,9 +170,14 @@ class DriveService : Service(), LocationListener {
     private val watchdog = object : Runnable {
         override fun run() {
             if (!running) return
-            if (System.currentTimeMillis() - lastFix > 5000) {
+            val lost = System.currentTimeMillis() - lastFix
+            if (lost > 5000) {
                 speedKmh = -1
                 publish()
+            }
+            if (lost > 8000 && lastFix > 0 && !gpsLostAnnounced) {
+                gpsLostAnnounced = true
+                if (s.gpsSound) Sound.play(this@DriveService, "gong", 1, "GPS-Signal verloren", s)
             }
             main.postDelayed(this, 3000)
         }
@@ -199,6 +206,10 @@ class DriveService : Service(), LocationListener {
         val prev = lastLoc
         lastLoc = loc
         lastFix = System.currentTimeMillis()
+        if (gpsLostAnnounced) {
+            gpsLostAnnounced = false
+            if (s.gpsSound) Sound.play(this, "dreiklang", 1, "GPS wieder da", s)
+        }
         var v = if (loc.hasSpeed()) loc.speed * 3.6 else -1.0
         if (v < 0 && prev != null) {
             val dt = (loc.time - prev.time) / 1000.0
@@ -216,6 +227,9 @@ class DriveService : Service(), LocationListener {
         val m = road.match(loc.latitude, loc.longitude, heading, loc.accuracy)
         if (m != null) {
             limit = m.limit; roadName = m.name; roadRef = m.ref
+            if (roadName.isEmpty() && roadRef.isEmpty()) roadName = geoName
+        } else {
+            roadName = geoName
         }
         traffic.update(loc.latitude, loc.longitude, roadRef, country, s)
         evaluate(loc)
@@ -229,17 +243,25 @@ class DriveService : Service(), LocationListener {
         toast("GPS ist ausgeschaltet")
     }
 
+    /**
+     * Land (alle 2 min) und – solange OSM noch keine Straße liefert – Straßenname
+     * über den Android-Geocoder (alle 15 s, schnell).
+     */
     private fun checkCountry(loc: Location) {
         val now = System.currentTimeMillis()
-        if (now - lastCountryCheck < 120000) return
+        val needName = !road.hasData || (roadName.isEmpty() && roadRef.isEmpty())
+        val interval = if (needName) 15000 else 120000
+        if (now - lastCountryCheck < interval) return
         lastCountryCheck = now
         bg.execute {
             try {
                 if (!Geocoder.isPresent()) return@execute
                 @Suppress("DEPRECATION")
                 val r = Geocoder(this, Locale.GERMANY).getFromLocation(loc.latitude, loc.longitude, 1)
-                val cc = r?.firstOrNull()?.countryCode
+                val a = r?.firstOrNull()
+                val cc = a?.countryCode
                 if (!cc.isNullOrEmpty()) country = cc.uppercase()
+                geoName = a?.thoroughfare ?: ""
             } catch (_: Exception) {
             }
         }
@@ -476,6 +498,7 @@ class DriveService : Service(), LocationListener {
             .put("warnLevel", level).put("warnTitle", title).put("warnDist", dist)
             .put("overlay", Overlay.isShown()).put("bt", startedByBt)
             .put("heading", if (heading.isNaN()) -1.0 else heading)
+            .put("roadState", road.state).put("roadText", road.stateText)
         if (l != null) o.put("lat", l.latitude).put("lon", l.longitude).put("acc", l.accuracy.toDouble())
         status = o
         if (now - lastNotif > 10000) {

@@ -37,6 +37,7 @@ class Settings(private val o: JSONObject) {
     val output get() = s("output")                  // "auto" | "phone"
     val tts get() = b("tts")
     val vibrate get() = b("vibrate")
+    val gpsSound get() = b("gpsSound")
 
     // Tempo
     val overspeedWarn get() = b("overspeedWarn")
@@ -94,7 +95,7 @@ class Settings(private val o: JSONObject) {
               "stages": 3, "escalate": true, "repeatEverySec": 0,
               "onlyIfTooFast": false, "tolerance": 3, "directionFilter": true,
               "tone": "doppelpiep", "toneHint": "sanft", "toneTraffic": "gong",
-              "volume": 0.8, "output": "auto", "tts": false, "vibrate": false,
+              "volume": 0.8, "output": "auto", "tts": false, "vibrate": false, "gpsSound": false,
               "overspeedWarn": true, "overspeedTolerance": 5, "showLimit": true,
               "warnFixed": true, "warnRedlight": true, "warnSection": true,
               "warnHotspot": true, "warnAnnounced": true, "warnDanger": false,

@@ -235,6 +235,8 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final t = Theme.of(context);
     final gps = _st['gps'] == true;
+    final acc = (_st['acc'] as num?)?.round() ?? -1;
+    final roadText = _st['roadText'] as String? ?? '';
     final speed = (_st['speed'] as num?)?.toInt() ?? -1;
     final limit = (_st['limit'] as num?)?.toInt() ?? 0;
     final over = limit > 0 && limit != 7 && speed > limit;
@@ -261,8 +263,10 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
             const Spacer(),
             _Chip(
               icon: gps ? Icons.gps_fixed : Icons.gps_not_fixed,
-              label: _running ? (gps ? 'GPS ok' : 'Suche GPS …') : 'Aus',
-              color: _running ? (gps ? Colors.green : Colors.orange) : Colors.grey,
+              label: !_running ? 'Aus' : (gps ? 'GPS ±${acc < 0 ? '?' : acc} m' : 'Suche GPS …'),
+              color: !_running
+                  ? Colors.grey
+                  : (!gps ? Colors.red : (acc >= 0 && acc <= 10 ? Colors.green : (acc <= 25 ? Colors.orange : Colors.deepOrange))),
             ),
           ]),
           const SizedBox(height: 12),
@@ -284,7 +288,7 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
                       ),
                       const Text('km/h'),
                       const SizedBox(height: 6),
-                      Text(road.isEmpty ? (_running ? 'Straße wird ermittelt …' : '') : road,
+                      Text(road.isEmpty ? (_running ? (gps ? (roadText.isNotEmpty ? roadText : 'Straße wird ermittelt …') : 'Warte auf GPS …') : '') : road,
                           maxLines: 2, overflow: TextOverflow.ellipsis, style: t.textTheme.bodySmall),
                     ]),
                   ),

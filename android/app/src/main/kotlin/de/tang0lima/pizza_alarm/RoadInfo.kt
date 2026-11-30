@@ -27,6 +27,10 @@ class RoadInfo {
     private var lastFetch = 0L
     private var lastError = 0L
     var country: String? = null
+    /** Zustand für die Anzeige: "", "loading", "ok", "error" */
+    @Volatile var state = ""
+    @Volatile var stateText = ""
+    val hasData get() = ways.isNotEmpty()
 
     private var current: Match? = null
     private var candidate: Match? = null
@@ -39,29 +43,40 @@ class RoadInfo {
             lat > b[0] + MARGIN && lat < b[2] - MARGIN &&
             lon > b[1] + MARGIN / cos(Math.toRadians(lat)) && lon < b[3] - MARGIN / cos(Math.toRadians(lat))
         if (inside || fetching) return
-        if (now - lastFetch < 15000) return
-        if (now - lastError < 45000) return
+        if (now - lastFetch < 8000) return
+        if (now - lastError < 20000) return
         fetching = true
         lastFetch = now
-        // Ausschnitt in Fahrtrichtung versetzen
-        val off = if (heading.isNaN()) 0.0 else 0.009
-        val cLat = lat + off * cos(Math.toRadians(if (heading.isNaN()) 0.0 else heading))
-        val cLon = lon + off * sin(Math.toRadians(if (heading.isNaN()) 0.0 else heading)) / cos(Math.toRadians(lat))
-        val hLat = 0.0145
-        val hLon = 0.0145 / cos(Math.toRadians(lat))
+        // Ausschnitt in Fahrtrichtung versetzen; beim allerersten Mal klein und schnell
+        val first = ways.isEmpty()
+        val off = if (heading.isNaN() || first) 0.0 else 0.006
+        val h = if (heading.isNaN()) 0.0 else heading
+        val cLat = lat + off * cos(Math.toRadians(h))
+        val cLon = lon + off * sin(Math.toRadians(h)) / cos(Math.toRadians(lat))
+        val hLat = if (first) 0.005 else 0.011
+        val hLon = hLat / cos(Math.toRadians(lat))
         val nb = doubleArrayOf(cLat - hLat, cLon - hLon, cLat + hLat, cLon + hLon)
+        state = "loading"
+        stateText = "Lade Straßendaten …"
         exec.execute {
+            val t0 = System.currentTimeMillis()
             try {
                 val q = """
-                    [out:json][timeout:25];
+                    [out:json][timeout:15];
                     way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$"](${nb[0]},${nb[1]},${nb[2]},${nb[3]});
                     out tags geom;
                 """.trimIndent()
-                val o = JSONObject(Http.overpass(q, 30000))
-                ways = parse(o)
-                box = nb
-            } catch (_: Exception) {
+                val o = JSONObject(Http.overpass(q, 15000))
+                val w = parse(o)
+                ways = w
+                // kleiner Startausschnitt: bald durch größeren ersetzen
+                box = if (first) doubleArrayOf(nb[0] + 0.004, nb[1] + 0.004, nb[2] - 0.004, nb[3] - 0.004) else nb
+                state = "ok"
+                stateText = "${w.size} Straßen geladen (${(System.currentTimeMillis() - t0) / 1000} s)"
+            } catch (e: Exception) {
                 lastError = System.currentTimeMillis()
+                state = "error"
+                stateText = "Straßendaten nicht erreichbar (${e.message ?: "Fehler"}) – neuer Versuch in 20 s"
             } finally {
                 fetching = false
             }
@@ -181,6 +196,6 @@ class RoadInfo {
     }
 
     companion object {
-        private const val MARGIN = 0.0045 // ca. 500 m
+        private const val MARGIN = 0.0035 // ca. 400 m
     }
 }
