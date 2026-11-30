@@ -194,15 +194,15 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget _logCard(ThemeData t) {
-    final lines = ((_prog['log'] as List?) ?? const []).cast<String>();
+  Widget _logCard(ThemeData t, {List<String>? lines, String? title}) {
+    final ls = lines ?? ((_prog['log'] as List?) ?? const []).cast<String>();
     final done = !_updating;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ExpansionTile(
         leading: const Icon(Icons.terminal),
-        title: Text(done ? 'Protokoll des letzten Downloads' : 'Protokoll'),
-        subtitle: Text(lines.isEmpty ? '' : lines.last, maxLines: 1, overflow: TextOverflow.ellipsis),
+        title: Text(title ?? (done ? 'Protokoll des letzten Downloads' : 'Download-Protokoll')),
+        subtitle: Text(ls.isEmpty ? '' : ls.last, maxLines: 1, overflow: TextOverflow.ellipsis),
         children: [
           Container(
             height: 260,
@@ -211,16 +211,16 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
             child: ListView.builder(
               reverse: true,
               padding: const EdgeInsets.all(8),
-              itemCount: lines.length,
+              itemCount: ls.length,
               itemBuilder: (_, i) => SelectableText(
-                lines[lines.length - 1 - i],
+                ls[ls.length - 1 - i],
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 11, color: Color(0xFFB9F6CA)),
               ),
             ),
           ),
           TextButton.icon(
             onPressed: () {
-              Clipboard.setData(ClipboardData(text: lines.join('\n')));
+              Clipboard.setData(ClipboardData(text: ls.join('\n')));
               _snack('Protokoll kopiert');
             },
             icon: const Icon(Icons.copy),
@@ -288,11 +288,27 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
                       ),
                       const Text('km/h'),
                       const SizedBox(height: 6),
-                      Text(road.isEmpty ? (_running ? (gps ? (roadText.isNotEmpty ? roadText : 'Straße wird ermittelt …') : 'Warte auf GPS …') : '') : road,
-                          maxLines: 2, overflow: TextOverflow.ellipsis, style: t.textTheme.bodySmall),
+                      Text(road.isEmpty ? (_running ? (gps ? 'Straße wird ermittelt …' : 'Warte auf GPS …') : '') : road,
+                          maxLines: 2, overflow: TextOverflow.ellipsis, style: t.textTheme.bodyMedium),
+                      if (_running && gps)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            [
+                              if (roadText.isNotEmpty && _st['roadState'] != 'ok') roadText,
+                              if ((_st['matchInfo'] as String? ?? '').isNotEmpty) 'OSM: ${_st['matchInfo']}',
+                            ].join('\n'),
+                            style: t.textTheme.bodySmall?.copyWith(
+                                color: _st['roadState'] == 'error' ? Colors.red : t.colorScheme.outline),
+                          ),
+                        ),
                     ]),
                   ),
-                  LimitSign(limit: _running ? limit : 0, size: 84),
+                  Column(children: [
+                    LimitSign(limit: _running ? limit : 0, size: 84, estimated: _st['limitEst'] == true),
+                    if (_running && _st['limitEst'] == true)
+                      Text('geschätzt', style: t.textTheme.bodySmall),
+                  ]),
                 ],
               ),
             ),
@@ -325,11 +341,31 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
           if (_running && _perms['overlay'] == true)
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
-              child: FilledButton.tonalIcon(
-                onPressed: () => Native.minimize(),
-                icon: const Icon(Icons.picture_in_picture_alt),
-                label: const Text('Nur Overlay zeigen'),
-              ),
+              child: Row(children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      if (_st['overlayHidden'] == true) {
+                        await Native.overlayShow();
+                      } else {
+                        await Native.overlayHide();
+                      }
+                      await Future.delayed(const Duration(milliseconds: 300));
+                      _poll();
+                    },
+                    icon: Icon(_st['overlayHidden'] == true ? Icons.visibility : Icons.visibility_off),
+                    label: Text(_st['overlayHidden'] == true ? 'Overlay zeigen' : 'Overlay schließen'),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: () => Native.minimize(),
+                    icon: const Icon(Icons.picture_in_picture_alt),
+                    label: const Text('Nur Overlay'),
+                  ),
+                ),
+              ]),
             ),
           if (_running)
             OutlinedButton.icon(
@@ -395,6 +431,8 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
           ]),
           if (_updating) _progressCard(t),
           if (((_prog['log'] as List?) ?? const []).isNotEmpty) _logCard(t),
+          if (_running && ((_st['roadLog'] as List?) ?? const []).isNotEmpty)
+            _logCard(t, lines: ((_st['roadLog'] as List?) ?? const []).cast<String>(), title: 'Straßendaten-Protokoll'),
           Card(
             child: Column(children: [
               ListTile(

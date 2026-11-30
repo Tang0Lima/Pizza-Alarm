@@ -15,10 +15,32 @@ class RoadInfo {
     data class Way(
         val lat: DoubleArray, val lon: DoubleArray,
         val fwd: Int, val bwd: Int,        // Limit vorwärts/rückwärts (0 unbekannt, -2 frei, 7 Schritt)
-        val name: String, val ref: String, val highway: String, val oneway: Int
+        val name: String, val ref: String, val highway: String, val oneway: Int,
+        val est: Boolean = false,          // Limit nur geschätzt (keine Angabe in OSM)
+        val raw: String = ""               // Original-Angabe aus OSM (für Protokoll)
     )
 
-    data class Match(val limit: Int, val name: String, val ref: String, val highway: String)
+    data class Match(
+        val limit: Int, val name: String, val ref: String, val highway: String,
+        val est: Boolean = false, val raw: String = ""
+    )
+
+    // ---------- Protokoll ----------
+    private val logLines = ArrayList<String>()
+    private val fmt = java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.GERMANY)
+
+    @Synchronized
+    fun log(msg: String) {
+        logLines.add(fmt.format(java.util.Date()) + "  " + msg)
+        if (logLines.size > 150) logLines.removeAt(0)
+    }
+
+    @Synchronized
+    fun logJson() = org.json.JSONArray(logLines)
+
+    /** Kurzbeschreibung des letzten Abgleichs (für die Anzeige). */
+    @Volatile var matchInfo = ""
+    private var lastInfoLogged = ""
 
     private val exec = Executors.newSingleThreadExecutor()
     @Volatile private var ways: List<Way> = emptyList()
@@ -66,8 +88,11 @@ class RoadInfo {
                     way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$"](${nb[0]},${nb[1]},${nb[2]},${nb[3]});
                     out tags geom;
                 """.trimIndent()
+                log("Lade Straßen " + (if (first) "(Start, 1 km)" else "(2,4 km)") + " …")
                 val o = JSONObject(Http.overpass(q, 15000))
                 val w = parse(o)
+                val withLimit = w.count { it.fwd != 0 && !it.est }
+                log("✓ ${w.size} Straßen, davon $withLimit mit Tempolimit (${(System.currentTimeMillis() - t0) / 1000} s)")
                 ways = w
                 // kleiner Startausschnitt: bald durch größeren ersetzen
                 box = if (first) doubleArrayOf(nb[0] + 0.004, nb[1] + 0.004, nb[2] - 0.004, nb[3] - 0.004) else nb
@@ -75,6 +100,7 @@ class RoadInfo {
                 stateText = "${w.size} Straßen geladen (${(System.currentTimeMillis() - t0) / 1000} s)"
             } catch (e: Exception) {
                 lastError = System.currentTimeMillis()
+                log("✗ Straßendaten: ${e.message ?: e.javaClass.simpleName} nach ${(System.currentTimeMillis() - t0) / 1000} s")
                 state = "error"
                 stateText = "Straßendaten nicht erreichbar (${e.message ?: "Fehler"}) – neuer Versuch in 20 s"
             } finally {
@@ -99,15 +125,24 @@ class RoadInfo {
                 la[k] = p.getDouble("lat"); lo[k] = p.getDouble("lon")
             }
             val hw = t.optString("highway")
-            val base = limitOf(t, "maxspeed", hw)
+            var base = limitOf(t, "maxspeed", hw)
+            var est = false
+            // keine Angabe in OSM: Wohnstraßen in DE/AT sind fast immer innerorts → 50 (geschätzt)
+            if (base == 0 && !t.has("maxspeed:forward") && !t.has("maxspeed:backward") &&
+                hw == "residential" && (country == null || country == "DE" || country == "AT")
+            ) {
+                base = 50; est = true
+            }
             val f = limitOf(t, "maxspeed:forward", hw).let { if (it == 0) base else it }
             val b = limitOf(t, "maxspeed:backward", hw).let { if (it == 0) base else it }
+            val raw = listOf("maxspeed", "maxspeed:forward", "maxspeed:backward", "zone:maxspeed", "maxspeed:type", "source:maxspeed")
+                .filter { t.has(it) }.joinToString(", ") { "$it=${t.optString(it)}" }
             val ow = when (t.optString("oneway")) {
                 "yes", "true", "1" -> 1
                 "-1", "reverse" -> -1
                 else -> if (hw == "motorway" || hw == "motorway_link" || t.optString("junction") == "roundabout") 1 else 0
             }
-            out.add(Way(la, lo, f, b, t.optString("name"), t.optString("ref"), hw, ow))
+            out.add(Way(la, lo, f, b, t.optString("name"), t.optString("ref"), hw, ow, est, raw))
         }
         return out
     }
@@ -155,14 +190,20 @@ class RoadInfo {
     /** Ordnet die Position einem Straßenabschnitt zu (mit etwas Glättung). */
     fun match(lat: Double, lon: Double, heading: Double, accuracy: Float): Match? {
         val ws = ways
-        if (ws.isEmpty()) return current
+        if (ws.isEmpty()) {
+            matchInfo = if (state == "error") stateText else "Noch keine Straßendaten geladen"
+            return current
+        }
         var best: Match? = null
         var bestScore = Double.MAX_VALUE
         val maxDist = 18.0 + min(accuracy.toDouble(), 30.0)
         for (w in ws) {
             for (k in 0 until w.lat.size - 1) {
-                // grobe Vorauswahl
-                if (Math.abs(w.lat[k] - lat) > 0.003 && Math.abs(w.lat[k + 1] - lat) > 0.003) continue
+                // grobe Vorauswahl (Segment liegt komplett nördlich/südlich bzw. östlich/westlich)
+                val a1 = w.lat[k]; val a2 = w.lat[k + 1]
+                if ((a1 > lat + 0.002 && a2 > lat + 0.002) || (a1 < lat - 0.002 && a2 < lat - 0.002)) continue
+                val o1 = w.lon[k]; val o2 = w.lon[k + 1]
+                if ((o1 > lon + 0.003 && o2 > lon + 0.003) || (o1 < lon - 0.003 && o2 < lon - 0.003)) continue
                 val (dist, _) = Geo.distToSegment(lat, lon, w.lat[k], w.lon[k], w.lat[k + 1], w.lon[k + 1])
                 if (dist > maxDist) continue
                 var score = dist
@@ -178,11 +219,26 @@ class RoadInfo {
                 }
                 if (score < bestScore) {
                     bestScore = score
-                    best = Match(limit, w.name, w.ref, w.highway)
+                    best = Match(limit, w.name, w.ref, w.highway, w.est, w.raw)
                 }
             }
         }
-        if (best == null) return current
+        if (best == null) {
+            matchInfo = "Kein Straßenabschnitt im Umkreis von ${maxDist.toInt()} m (${ws.size} Straßen geladen)"
+            if (matchInfo != lastInfoLogged) { log(matchInfo); lastInfoLogged = matchInfo }
+            return current
+        }
+        val bm: Match = best
+        matchInfo = buildString {
+            append(if (bm.name.isNotEmpty()) bm.name else bm.ref.ifEmpty { "Straße ohne Namen" })
+            append(" (${bm.highway})")
+            when {
+                bm.est -> append(" · keine Angabe in OSM, geschätzt ${bm.limit}")
+                bm.limit == 0 -> append(" · keine Tempo-Angabe in OSM")
+                else -> append(" · ${bm.raw}")
+            }
+        }
+        if (matchInfo != lastInfoLogged) { log(matchInfo); lastInfoLogged = matchInfo }
         // Glättung: Wechsel erst nach zwei gleichen Treffern
         if (current == null || best == current) {
             current = best; candidate = null; candidateHits = 0

@@ -48,6 +48,8 @@ class Native {
 
   /// App in den Hintergrund schicken – sichtbar bleibt nur das Overlay.
   static Future<void> minimize() => _c.invokeMethod('minimize');
+  static Future<void> overlayShow() => _c.invokeMethod('overlayShow');
+  static Future<void> overlayHide() => _c.invokeMethod('overlayHide');
 }
 
 class PoiType {

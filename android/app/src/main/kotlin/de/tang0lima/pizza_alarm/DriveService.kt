@@ -79,6 +79,7 @@ class DriveService : Service(), LocationListener {
     private var lastFix = 0L
     private var lastNotif = 0L
     @Volatile private var geoName = ""
+    private var limitEst = false
     private var gpsLostAnnounced = false
 
     // Warnzustand
@@ -226,7 +227,7 @@ class DriveService : Service(), LocationListener {
         road.update(loc.latitude, loc.longitude, heading)
         val m = road.match(loc.latitude, loc.longitude, heading, loc.accuracy)
         if (m != null) {
-            limit = m.limit; roadName = m.name; roadRef = m.ref
+            limit = m.limit; limitEst = m.est; roadName = m.name; roadRef = m.ref
             if (roadName.isEmpty() && roadRef.isEmpty()) roadName = geoName
         } else {
             roadName = geoName
@@ -413,7 +414,7 @@ class DriveService : Service(), LocationListener {
 
         // Tempo zu hoch
         over = false
-        if (s.showLimit && limit > 0 && limit != 7 && speedKmh > limit + s.overspeedTolerance) {
+        if (s.showLimit && limit > 0 && limit != 7 && !limitEst && speedKmh > limit + s.overspeedTolerance) {
             over = true
             if (overSince == 0L) overSince = now
             if (s.overspeedWarn && now - overSince > 3000 && now - lastOverWarn > 30000) {
@@ -486,7 +487,7 @@ class DriveService : Service(), LocationListener {
         Overlay.update(
             OverlayState(
                 gps = gps, speed = if (gps) speedKmh else -1,
-                limit = if (s.showLimit) limit else 0, over = over,
+                limit = if (s.showLimit) limit else 0, limitEst = limitEst, over = over,
                 warnLevel = level, warnTitle = title, warnDist = dist, warnLimit = wl
             )
         )
@@ -499,6 +500,9 @@ class DriveService : Service(), LocationListener {
             .put("overlay", Overlay.isShown()).put("bt", startedByBt)
             .put("heading", if (heading.isNaN()) -1.0 else heading)
             .put("roadState", road.state).put("roadText", road.stateText)
+            .put("matchInfo", road.matchInfo).put("limitEst", limitEst)
+            .put("roadLog", road.logJson())
+            .put("overlayHidden", !Overlay.isShown())
         if (l != null) o.put("lat", l.latitude).put("lon", l.longitude).put("acc", l.accuracy.toDouble())
         status = o
         if (now - lastNotif > 10000) {

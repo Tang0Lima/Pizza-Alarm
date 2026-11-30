@@ -91,7 +91,13 @@ class MainActivity : FlutterActivity() {
                         result.success(true)
                     }
                     "perms" -> result.success(perms().toString())
-                    "minimize" -> { moveTaskToBack(true); result.success(true) }
+                    "minimize" -> {
+                        if (DriveService.running && Settings.load(this).overlay) Overlay.show(this)
+                        moveTaskToBack(true)
+                        result.success(true)
+                    }
+                    "overlayShow" -> { Overlay.show(this); result.success(true) }
+                    "overlayHide" -> { Overlay.hide(); result.success(true) }
                     "requestPerm" -> { requestPerm(call.arguments as String); result.success(true) }
                     else -> result.notImplemented()
                 }

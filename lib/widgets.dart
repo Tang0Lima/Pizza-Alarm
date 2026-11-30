@@ -23,7 +23,8 @@ String fmtDate(int ms) {
 class LimitSign extends StatelessWidget {
   final int limit;
   final double size;
-  const LimitSign({super.key, required this.limit, this.size = 64});
+  final bool estimated;
+  const LimitSign({super.key, required this.limit, this.size = 64, this.estimated = false});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ class LimitSign extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Colors.white,
-        border: Border.all(color: const Color(0xFFD32F2F), width: size * 0.11),
+        border: Border.all(color: estimated ? Colors.grey : const Color(0xFFD32F2F), width: size * 0.11),
       ),
       child: FittedBox(
         child: Padding(

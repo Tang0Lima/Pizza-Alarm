@@ -23,6 +23,7 @@ data class OverlayState(
     val gps: Boolean = false,
     val speed: Int = -1,          // km/h, -1 = unbekannt
     val limit: Int = 0,           // 0 = unbekannt, -2 = keine Begrenzung
+    val limitEst: Boolean = false, // geschätzt
     val over: Boolean = false,
     val warnLevel: Int = 0,       // 0 nichts, 1 Hinweis, 2 Blitzer, 3 dringend, 4 Verkehr
     val warnTitle: String = "",
@@ -157,7 +158,7 @@ object Overlay {
             c.drawText(if (st.gps) "km/h" else "kein GPS", 48 * d, 62 * d, txt)
 
             // Tempolimit-Schild
-            drawSign(c, 116 * d, 38 * d, 24 * d, st.limit)
+            drawSign(c, 116 * d, 38 * d, 24 * d, st.limit, st.limitEst)
 
             // Warnbereich
             if (st.warnLevel != 0) {
@@ -195,7 +196,7 @@ object Overlay {
             return "$t…"
         }
 
-        private fun drawSign(c: Canvas, cx: Float, cy: Float, rad: Float, limit: Int) {
+        private fun drawSign(c: Canvas, cx: Float, cy: Float, rad: Float, limit: Int, est: Boolean = false) {
             if (limit == 0) {
                 border.strokeWidth = 2 * d
                 border.color = Color.GRAY
@@ -216,7 +217,7 @@ object Overlay {
                 c.drawLine(cx - rad * 0.6f, cy + rad * 0.6f, cx + rad * 0.6f, cy - rad * 0.6f, border)
                 return
             }
-            border.color = Color.rgb(211, 47, 47)
+            border.color = if (est) Color.rgb(150, 150, 150) else Color.rgb(211, 47, 47)
             border.strokeWidth = rad * 0.22f
             c.drawCircle(cx, cy, rad - border.strokeWidth / 2, border)
             txt.color = Color.BLACK
