@@ -42,7 +42,7 @@ object Http {
     fun postForm(url: String, form: Map<String, String>, timeoutMs: Int = 60000, onBytes: Progress? = null): String {
         val c = URL(url).openConnection() as HttpURLConnection
         try {
-            c.connectTimeout = 15000
+            c.connectTimeout = minOf(15000, timeoutMs)
             c.readTimeout = timeoutMs
             c.requestMethod = "POST"
             c.doOutput = true
@@ -101,25 +101,35 @@ object Http {
     @Volatile private var goodServer = 0
     private val servers = listOf(
         "https://overpass-api.de/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
         "https://overpass.private.coffee/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter"
     )
 
-    fun overpass(query: String, timeoutMs: Int = 120000, onBytes: Progress? = null): String {
+    fun overpass(
+        query: String, timeoutMs: Int = 120000, onBytes: Progress? = null,
+        logFn: ((String) -> Unit)? = null
+    ): String {
         var last: Exception? = null
         val start = goodServer
         for (k in servers.indices) {
             val idx = (start + k) % servers.size
             val s = servers[idx]
             if (abort) throw AbortException()
+            val host = java.net.URL(s).host
+            val t0 = System.currentTimeMillis()
             try {
+                logFn?.invoke("  → $host")
                 val r = postForm(s, mapOf("data" to query), timeoutMs, onBytes)
                 goodServer = idx
+                logFn?.invoke("  ✓ $host: ${r.length / 1000} kB in ${(System.currentTimeMillis() - t0) / 1000} s")
                 return r
             } catch (e: AbortException) {
                 throw e
             } catch (e: Exception) {
-                log("✗ ${java.net.URL(s).host}: ${e.message ?: e.javaClass.simpleName}")
+                val msg = "✗ $host: ${e.message ?: e.javaClass.simpleName} (${(System.currentTimeMillis() - t0) / 1000} s)"
+                log(msg)
+                logFn?.invoke("  $msg")
                 last = e
             }
         }

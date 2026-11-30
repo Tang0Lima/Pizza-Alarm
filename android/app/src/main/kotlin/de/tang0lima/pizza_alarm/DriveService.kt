@@ -63,7 +63,7 @@ class DriveService : Service(), LocationListener {
     private lateinit var s: Settings
     private val main = Handler(Looper.getMainLooper())
     private val bg = Executors.newSingleThreadExecutor()
-    private val road = RoadInfo()
+    private val road by lazy { RoadInfo(filesDir) }
     private val traffic = Traffic()
     private var lm: LocationManager? = null
 

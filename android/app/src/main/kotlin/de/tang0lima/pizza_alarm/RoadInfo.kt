@@ -11,7 +11,7 @@ import kotlin.math.sin
  * Lädt dazu einen Kartenausschnitt (ca. 3 × 3 km, in Fahrtrichtung versetzt)
  * und ordnet die Position dem passenden Straßenabschnitt zu.
  */
-class RoadInfo {
+class RoadInfo(private val cacheDir: java.io.File) {
     data class Way(
         val lat: DoubleArray, val lon: DoubleArray,
         val fwd: Int, val bwd: Int,        // Limit vorwärts/rückwärts (0 unbekannt, -2 frei, 7 Schritt)
@@ -58,55 +58,120 @@ class RoadInfo {
     private var candidate: Match? = null
     private var candidateHits = 0
 
+    // ---------- Kacheln (ca. 2,2 × 2,1 km), werden 30 Tage auf dem Handy gespeichert ----------
+    private val tiles = LinkedHashMap<Long, List<Way>>(16, 0.75f, true)
+    private val failedAt = HashMap<Long, Long>()
+
+    private fun key(la: Int, lo: Int) = (la.toLong() shl 32) or (lo.toLong() and 0xffffffffL)
+    private fun tla(lat: Double) = Math.floor(lat / TILE_LAT).toInt()
+    private fun tlo(lon: Double) = Math.floor(lon / TILE_LON).toInt()
+    private fun file(la: Int, lo: Int) = java.io.File(cacheDir, "roads/${la}_$lo.json")
+
+    /** Benötigte Kacheln: aktuelle, die in Fahrtrichtung voraus und Nachbarn am Rand. */
+    private fun needed(lat: Double, lon: Double, heading: Double): List<Pair<Int, Int>> {
+        val out = LinkedHashSet<Pair<Int, Int>>()
+        out.add(Pair(tla(lat), tlo(lon)))
+        if (!heading.isNaN()) {
+            for (dist in listOf(0.006, 0.012)) {
+                val la = lat + dist * cos(Math.toRadians(heading))
+                val lo = lon + dist * sin(Math.toRadians(heading)) / cos(Math.toRadians(lat))
+                out.add(Pair(tla(la), tlo(lo)))
+            }
+        }
+        val m = 0.004
+        for (dla in listOf(-m, 0.0, m)) for (dlo in listOf(-m, 0.0, m)) {
+            out.add(Pair(tla(lat + dla), tlo(lon + dlo / cos(Math.toRadians(lat)))))
+        }
+        return out.toList()
+    }
+
     fun update(lat: Double, lon: Double, heading: Double) {
-        val b = box
+        if (fetching) return
         val now = System.currentTimeMillis()
-        val inside = b != null &&
-            lat > b[0] + MARGIN && lat < b[2] - MARGIN &&
-            lon > b[1] + MARGIN / cos(Math.toRadians(lat)) && lon < b[3] - MARGIN / cos(Math.toRadians(lat))
-        if (inside || fetching) return
-        if (now - lastFetch < 8000) return
-        if (now - lastError < 20000) return
+        val need = needed(lat, lon, heading)
+        val missing = need.filter { !tiles.containsKey(key(it.first, it.second)) }
+            .filter { now - (failedAt[key(it.first, it.second)] ?: 0L) > 20000 }
+        if (missing.isEmpty()) return
+        val (la, lo) = missing.first()
+        val k = key(la, lo)
         fetching = true
-        lastFetch = now
-        // Ausschnitt in Fahrtrichtung versetzen; beim allerersten Mal klein und schnell
-        val first = ways.isEmpty()
-        val off = if (heading.isNaN() || first) 0.0 else 0.006
-        val h = if (heading.isNaN()) 0.0 else heading
-        val cLat = lat + off * cos(Math.toRadians(h))
-        val cLon = lon + off * sin(Math.toRadians(h)) / cos(Math.toRadians(lat))
-        val hLat = if (first) 0.005 else 0.011
-        val hLon = hLat / cos(Math.toRadians(lat))
-        val nb = doubleArrayOf(cLat - hLat, cLon - hLon, cLat + hLat, cLon + hLon)
-        state = "loading"
-        stateText = "Lade Straßendaten …"
+        if (ways.isEmpty()) { state = "loading"; stateText = "Lade Straßendaten …" }
         exec.execute {
             val t0 = System.currentTimeMillis()
             try {
-                val q = """
-                    [out:json][timeout:15];
-                    way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$"](${nb[0]},${nb[1]},${nb[2]},${nb[3]});
-                    out tags geom;
-                """.trimIndent()
-                log("Lade Straßen " + (if (first) "(Start, 1 km)" else "(2,4 km)") + " …")
-                val o = JSONObject(Http.overpass(q, 15000))
-                val w = parse(o)
-                val withLimit = w.count { it.fwd != 0 && !it.est }
-                log("✓ ${w.size} Straßen, davon $withLimit mit Tempolimit (${(System.currentTimeMillis() - t0) / 1000} s)")
-                ways = w
-                // kleiner Startausschnitt: bald durch größeren ersetzen
-                box = if (first) doubleArrayOf(nb[0] + 0.004, nb[1] + 0.004, nb[2] - 0.004, nb[3] - 0.004) else nb
+                val f = file(la, lo)
+                var w: List<Way>? = null
+                if (f.exists() && now - f.lastModified() < 30L * 86400000) {
+                    try {
+                        w = fromCache(f.readText())
+                        log("Kachel $la/$lo aus Speicher: ${w.size} Straßen")
+                    } catch (_: Exception) {
+                    }
+                }
+                if (w == null) {
+                    val s = la * TILE_LAT
+                    val wq = lo * TILE_LON
+                    val q = """
+                        [out:json][timeout:25];
+                        way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street)$"]($s,$wq,${s + TILE_LAT},${wq + TILE_LON});
+                        out tags geom;
+                    """.trimIndent()
+                    log("Lade Kachel $la/$lo …")
+                    val o = JSONObject(Http.overpass(q, 25000, logFn = { log(it) }))
+                    w = parse(o)
+                    try {
+                        f.parentFile?.mkdirs()
+                        f.writeText(toCache(w))
+                    } catch (_: Exception) {
+                    }
+                    val withLimit = w.count { it.fwd != 0 && !it.est }
+                    log("✓ ${w.size} Straßen, $withLimit mit Tempolimit (${(System.currentTimeMillis() - t0) / 1000} s)")
+                }
+                synchronized(tiles) {
+                    tiles[k] = w
+                    while (tiles.size > 16) tiles.remove(tiles.keys.first())
+                    ways = tiles.values.flatten()
+                }
+                failedAt.remove(k)
                 state = "ok"
-                stateText = "${w.size} Straßen geladen (${(System.currentTimeMillis() - t0) / 1000} s)"
+                stateText = "${ways.size} Straßen geladen"
             } catch (e: Exception) {
-                lastError = System.currentTimeMillis()
-                log("✗ Straßendaten: ${e.message ?: e.javaClass.simpleName} nach ${(System.currentTimeMillis() - t0) / 1000} s")
-                state = "error"
-                stateText = "Straßendaten nicht erreichbar (${e.message ?: "Fehler"}) – neuer Versuch in 20 s"
+                failedAt[k] = System.currentTimeMillis()
+                log("✗ Kachel $la/$lo: ${e.message ?: e.javaClass.simpleName} – neuer Versuch in 20 s")
+                if (ways.isEmpty()) {
+                    state = "error"
+                    stateText = "Straßendaten nicht erreichbar – neuer Versuch in 20 s"
+                }
             } finally {
                 fetching = false
             }
         }
+    }
+
+    private fun toCache(ws: List<Way>): String {
+        val a = org.json.JSONArray()
+        for (w in ws) {
+            val la = org.json.JSONArray(); val lo = org.json.JSONArray()
+            for (i in w.lat.indices) { la.put(w.lat[i]); lo.put(w.lon[i]) }
+            a.put(org.json.JSONArray().put(la).put(lo).put(w.fwd).put(w.bwd).put(w.name).put(w.ref)
+                .put(w.highway).put(w.oneway).put(w.est).put(w.raw))
+        }
+        return a.toString()
+    }
+
+    private fun fromCache(t: String): List<Way> {
+        val a = org.json.JSONArray(t)
+        val out = ArrayList<Way>(a.length())
+        for (i in 0 until a.length()) {
+            val x = a.getJSONArray(i)
+            val la = x.getJSONArray(0); val lo = x.getJSONArray(1)
+            out.add(Way(
+                DoubleArray(la.length()) { la.getDouble(it) }, DoubleArray(lo.length()) { lo.getDouble(it) },
+                x.getInt(2), x.getInt(3), x.getString(4), x.getString(5), x.getString(6), x.getInt(7),
+                x.getBoolean(8), x.getString(9)
+            ))
+        }
+        return out
     }
 
     private fun parse(o: JSONObject): List<Way> {
@@ -252,6 +317,7 @@ class RoadInfo {
     }
 
     companion object {
-        private const val MARGIN = 0.0035 // ca. 400 m
+        private const val TILE_LAT = 0.02
+        private const val TILE_LON = 0.03
     }
 }
