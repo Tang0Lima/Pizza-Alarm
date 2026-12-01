@@ -438,19 +438,23 @@ class _DriveScreenState extends State<DriveScreen> with WidgetsBindingObserver {
               ListTile(
                 leading: const Icon(Icons.photo_camera),
                 title: Text('${_info['cameras'] ?? 0} feste Blitzer'),
+                isThreeLine: true,
                 subtitle: Text('OpenStreetMap (${_info['camerasCountries'] ?? ''}) · Stand '
-                    '${fmtDate((_info['camerasUpdated'] as num?)?.toInt() ?? 0)}'),
+                    '${fmtDate((_info['camerasUpdated'] as num?)?.toInt() ?? 0)}\n'
+                    '${nextAuto((_info['camerasUpdated'] as num?)?.toInt() ?? 0, 14, empty: (_info['cameras'] ?? 0) == 0)}'),
                 trailing: IconButton(
                     icon: const Icon(Icons.refresh), onPressed: _updating ? null : () => _update('cameras')),
               ),
               ListTile(
                 leading: const Icon(Icons.local_police),
                 title: Text('${_info['hotspots'] ?? 0} bekannte Messstellen · ${_info['dangers'] ?? 0} Gefahrenstellen'),
+                isThreeLine: true,
                 subtitle: Text(
-                  ((_info['hotspotsError'] as String?) ?? '').isNotEmpty
-                      ? _info['hotspotsError'] as String
-                      : 'Polizeimeldungen + Unfallatlas · Stand '
-                          '${fmtDate((_info['hotspotsUpdated'] as num?)?.toInt() ?? 0)}',
+                  (((_info['hotspotsError'] as String?) ?? '').isNotEmpty
+                          ? _info['hotspotsError'] as String
+                          : 'Polizeimeldungen + Unfallatlas · Stand '
+                              '${fmtDate((_info['hotspotsUpdated'] as num?)?.toInt() ?? 0)}') +
+                      '\n${nextAuto((_info['hotspotsUpdated'] as num?)?.toInt() ?? 0, 3)}',
                 ),
                 trailing: IconButton(
                     icon: const Icon(Icons.refresh), onPressed: _updating ? null : () => _update('hotspots')),

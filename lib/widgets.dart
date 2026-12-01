@@ -19,6 +19,19 @@ String fmtDate(int ms) {
   return '${two(d.day)}.${two(d.month)}.${d.year} ${two(d.hour)}:${two(d.minute)}';
 }
 
+/// Text zur nächsten automatischen Aktualisierung (läuft beim Start des Warners).
+String nextAuto(int updatedMs, int days, {bool empty = false}) {
+  final due = updatedMs <= 0 || empty
+      ? DateTime.now()
+      : DateTime.fromMillisecondsSinceEpoch(updatedMs).add(Duration(days: days));
+  if (!due.isAfter(DateTime.now())) {
+    return 'Nächste Aktualisierung: fällig, beim nächsten Start des Warners';
+  }
+  String two(int x) => x.toString().padLeft(2, '0');
+  return 'Nächste Aktualisierung: ab ${two(due.day)}.${two(due.month)}.${due.year} '
+      '${two(due.hour)}:${two(due.minute)} (beim nächsten Start des Warners)';
+}
+
 /// Rundes Tempolimit-Schild. limit: 0 unbekannt, -2 frei, 7 Schrittgeschwindigkeit.
 class LimitSign extends StatelessWidget {
   final int limit;
