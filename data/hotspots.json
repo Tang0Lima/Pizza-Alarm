@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T04:42Z",
+ "generated": "2026-12-07T04:42Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -189,6 +189,25 @@
     "https://www.presseportal.de/blaulicht/pm/154582/6256964",
     "https://www.presseportal.de/blaulicht/pm/4969/6256974",
     "https://www.presseportal.de/blaulicht/pm/44143/6256981"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.43662,
+   "lon": 8.324949,
+   "ref": "",
+   "name": "Neustadter Straße",
+   "town": "Mutterstadt",
+   "limit": 70,
+   "count": 4,
+   "first": "2026-11-04",
+   "last": "2026-12-06",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6404548",
+    "https://www.presseportal.de/blaulicht/pm/117688/6265632",
+    "https://www.presseportal.de/blaulicht/pm/117688/6296184"
    ],
    "prec": "street"
   },
@@ -455,25 +474,6 @@
     "https://www.presseportal.de/blaulicht/pm/117686/6388143",
     "https://www.presseportal.de/blaulicht/pm/117686/6388148",
     "https://www.presseportal.de/blaulicht/pm/117686/6388158"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 49.43662,
-   "lon": 8.324949,
-   "ref": "",
-   "name": "Neustadter Straße",
-   "town": "Mutterstadt",
-   "limit": 70,
-   "count": 3,
-   "first": "2026-11-04",
-   "last": "2026-11-04",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117688/6265632",
-    "https://www.presseportal.de/blaulicht/pm/117688/6296184",
-    "https://www.presseportal.de/blaulicht/pm/117688/6384214"
    ],
    "prec": "street"
   },
@@ -9524,6 +9524,23 @@
    "prec": "street"
   },
   {
+   "lat": 49.3160711,
+   "lon": 8.3898185,
+   "ref": "",
+   "name": "Riedstraße",
+   "town": "Dudenhofen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-06",
+   "last": "2026-12-06",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6404548"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 51.437761,
    "lon": 6.70746,
    "ref": "",
@@ -12516,6 +12533,159 @@
    "prec": "town"
   },
   {
+   "lat": 54.782735,
+   "lon": 9.44437,
+   "ref": "K 30",
+   "name": "",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Keltenstraße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Iggelheimer Straße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Dürkheimer Straße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "B 14",
+   "name": "",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110977/6403848"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Markgräflerstraße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110977/6403848"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Mörikestraße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110977/6403848"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.7833021,
+   "lon": 9.4333264,
+   "ref": "",
+   "name": "Hohenstaufenstraße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110977/6403848"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 54.670209,
+   "lon": 9.397893,
+   "ref": "",
+   "name": "Siemensstraße",
+   "town": "Flensburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110977/6403848"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 49.58556,
    "lon": 7.290606,
    "ref": "",
@@ -12614,6 +12784,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117688/6258231"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.513901,
+   "lon": 8.355686,
+   "ref": "",
+   "name": "Mahlastraße",
+   "town": "Frankenthal",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
    ],
    "prec": "street"
   },
@@ -14977,6 +15164,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/126726/6239999"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 51.54228,
+   "lon": 7.168792,
+   "ref": "A 42",
+   "name": "",
+   "town": "Herne-Crange",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/11187/6404051"
    ],
    "prec": "street"
   },
@@ -23498,6 +23702,23 @@
    "prec": "town"
   },
   {
+   "lat": 49.446903,
+   "lon": 8.359671,
+   "ref": "",
+   "name": "Ludwigshafener Straße",
+   "town": "Mutterstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-06",
+   "last": "2026-12-06",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6404548"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 52.1589551,
    "lon": 9.572651,
    "ref": "",
@@ -29837,6 +30058,40 @@
     "https://www.presseportal.de/blaulicht/pm/43561/6370324"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 49.383841,
+   "lon": 8.390435,
+   "ref": "",
+   "name": "Waldspitzweg",
+   "town": "Schifferstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.379066,
+   "lon": 8.390497,
+   "ref": "",
+   "name": "Keltenstraße",
+   "town": "Schifferstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-04",
+   "last": "2026-12-04",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6403922"
+   ],
+   "prec": "street"
   },
   {
    "lat": 51.23084,
