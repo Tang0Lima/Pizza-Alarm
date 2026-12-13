@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T05:10Z",
+ "generated": "2026-12-13T05:25Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -811,6 +811,24 @@
    "links": [
     "https://www.presseportal.de/blaulicht/pm/126722/6171705",
     "https://www.presseportal.de/blaulicht/pm/126722/6291822"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 51.024973,
+   "lon": 11.518495,
+   "ref": "",
+   "name": "Dornburger Straße",
+   "town": "Apolda",
+   "limit": 0,
+   "count": 2,
+   "first": "2026-11-02",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126722/6407418",
+    "https://www.presseportal.de/blaulicht/pm/126722/6382572"
    ],
    "prec": "street"
   },
@@ -4308,23 +4326,6 @@
    "prec": "town"
   },
   {
-   "lat": 51.024973,
-   "lon": 11.518495,
-   "ref": "",
-   "name": "Dornburger Straße",
-   "town": "Apolda",
-   "limit": 0,
-   "count": 1,
-   "first": "2026-11-02",
-   "last": "2026-11-02",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/126722/6382572"
-   ],
-   "prec": "street"
-  },
-  {
    "lat": 51.030568,
    "lon": 11.516012,
    "ref": "",
@@ -4459,6 +4460,40 @@
     "https://www.presseportal.de/blaulicht/pm/126722/6401518"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 51.0227878,
+   "lon": 11.5129742,
+   "ref": "",
+   "name": "Radweg",
+   "town": "Apolda",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126722/6407418"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.023908,
+   "lon": 11.513773,
+   "ref": "",
+   "name": "Bachstraße",
+   "town": "Apolda",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126722/6407418"
+   ],
+   "prec": "street"
   },
   {
    "lat": 47.8190676,
@@ -7177,6 +7212,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/59488/6343743"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 48.069404,
+   "lon": 9.345202,
+   "ref": "K 8626",
+   "name": "",
+   "town": "Blochingen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
    ],
    "prec": "street"
   },
@@ -14880,6 +14932,23 @@
     "https://www.presseportal.de/blaulicht/pm/30835/6207931"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 50.075497,
+   "lon": 8.478248,
+   "ref": "A 66",
+   "name": "",
+   "town": "Hattersheim-Ost",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-11",
+   "last": "2026-12-11",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/4970/6408615"
+   ],
+   "prec": "street"
   },
   {
    "lat": 51.412672,
@@ -26289,6 +26358,74 @@
    "prec": "town"
   },
   {
+   "lat": 49.5907756,
+   "lon": 8.2031633,
+   "ref": "",
+   "name": "Weinstraße",
+   "town": "Obrigheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-11",
+   "last": "2026-12-11",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6408142"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.5907756,
+   "lon": 8.2031633,
+   "ref": "",
+   "name": "Friedelsheimer Straße",
+   "town": "Obrigheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-11",
+   "last": "2026-12-11",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6408142"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.5907756,
+   "lon": 8.2031633,
+   "ref": "",
+   "name": "Exterstraße",
+   "town": "Obrigheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-11",
+   "last": "2026-12-11",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6408142"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.589972,
+   "lon": 8.199595,
+   "ref": "",
+   "name": "Beethovenstraße",
+   "town": "Obrigheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-11",
+   "last": "2026-12-11",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6408142"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 52.19217,
    "lon": 7.113621,
    "ref": "B 54",
@@ -30369,6 +30506,57 @@
    "prec": "street"
   },
   {
+   "lat": 49.378673,
+   "lon": 8.374482,
+   "ref": "",
+   "name": "Speyerer Straße",
+   "town": "Schifferstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6407546"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.401711,
+   "lon": 8.368858,
+   "ref": "L 524",
+   "name": "",
+   "town": "Schifferstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6407546"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.3865295,
+   "lon": 8.3713547,
+   "ref": "B 9",
+   "name": "",
+   "town": "Schifferstadt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117688/6407546"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 51.23084,
    "lon": 11.204004,
    "ref": "B 85",
@@ -31302,6 +31490,125 @@
     "https://www.presseportal.de/blaulicht/pm/35235/6265172"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 48.087095,
+   "lon": 9.206471,
+   "ref": "B 313",
+   "name": "",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 48.156743,
+   "lon": 9.260293,
+   "ref": "K 8201",
+   "name": "",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 48.050396,
+   "lon": 9.334598,
+   "ref": "",
+   "name": "Reiserstraße",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 48.0869139,
+   "lon": 9.2165039,
+   "ref": "",
+   "name": "Poststraße",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 48.0869139,
+   "lon": 9.2165039,
+   "ref": "",
+   "name": "Kaiserstraße",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 48.0869139,
+   "lon": 9.2165039,
+   "ref": "",
+   "name": "Parkplatz",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 48.026002,
+   "lon": 9.249061,
+   "ref": "",
+   "name": "Gehweg",
+   "town": "Sigmaringen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
+   ],
+   "prec": "street"
   },
   {
    "lat": 53.5202915,
@@ -32796,6 +33103,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/68439/6315021"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 47.9190124,
+   "lon": 12.940645,
+   "ref": "",
+   "name": "Meersburger Straße",
+   "town": "Sturz",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-10",
+   "last": "2026-12-10",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/138081/6407787"
    ],
    "prec": "town"
   },
