@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T14:41Z",
+ "generated": "2026-12-19T09:27Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -3021,6 +3021,23 @@
    "prec": "town"
   },
   {
+   "lat": 53.265933,
+   "lon": 10.795497,
+   "ref": "K 22",
+   "name": "",
+   "town": "Alt Garge",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 51.386193,
    "lon": 8.501649,
    "ref": "",
@@ -3752,6 +3769,57 @@
    "prec": "town"
   },
   {
+   "lat": 49.8959989,
+   "lon": 8.6740975,
+   "ref": "",
+   "name": "Dannenberger Straße",
+   "town": "Am Mittwoch",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.8959989,
+   "lon": 8.6740975,
+   "ref": "",
+   "name": "Herzogenplatz",
+   "town": "Am Mittwoch",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.8959989,
+   "lon": 8.6740975,
+   "ref": "",
+   "name": "Kirchweyher Straße",
+   "town": "Am Mittwoch",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 50.2023683,
    "lon": 8.6722416,
    "ref": "",
@@ -4192,6 +4260,23 @@
     "https://www.presseportal.de/blaulicht/pm/59488/6396251"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 53.140229,
+   "lon": 10.26223,
+   "ref": "",
+   "name": "Lüneburger Straße",
+   "town": "Amelinghausen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "street"
   },
   {
    "lat": 51.228978,
@@ -5637,6 +5722,23 @@
     "https://www.presseportal.de/blaulicht/pm/117709/6160956"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 47.924768,
+   "lon": 7.710688,
+   "ref": "B 3",
+   "name": "",
+   "town": "Bad Krozingen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/110970/6412049"
+   ],
+   "prec": "street"
   },
   {
    "lat": 49.481668,
@@ -8172,6 +8274,23 @@
    "prec": "town"
   },
   {
+   "lat": 53.2500276,
+   "lon": 10.4153761,
+   "ref": "",
+   "name": "Eichenbrücker Straße",
+   "town": "Brand",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 50.284067,
    "lon": 7.627014,
    "ref": "B 42",
@@ -9090,6 +9209,23 @@
    "prec": "street"
   },
   {
+   "lat": 52.94213,
+   "lon": 10.953288,
+   "ref": "",
+   "name": "Korviner Straße",
+   "town": "Clenze",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 52.850092,
    "lon": 8.037114,
    "ref": "",
@@ -9275,6 +9411,23 @@
     "https://www.presseportal.de/blaulicht/pm/65853/6226745"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 53.2540741,
+   "lon": 10.4108491,
+   "ref": "",
+   "name": "Uelzener Straße",
+   "town": "Dannenberg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
   },
   {
    "lat": 49.43071,
@@ -11281,6 +11434,40 @@
     "https://www.presseportal.de/blaulicht/pm/43777/6402315"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 49.8977776,
+   "lon": 8.8384312,
+   "ref": "",
+   "name": "Altenbrückertorstraße",
+   "town": "Ermittler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.8977776,
+   "lon": 8.8384312,
+   "ref": "",
+   "name": "Parkplatz",
+   "town": "Ermittler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
   },
   {
    "lat": 50.580939,
@@ -20395,6 +20582,23 @@
    "prec": "street"
   },
   {
+   "lat": 50.660485,
+   "lon": 11.099889,
+   "ref": "",
+   "name": "Bahnhofstraße",
+   "town": "Königsee",
+   "limit": 50,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126724/6412064"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 51.0312119,
    "lon": 7.2076005,
    "ref": "",
@@ -20937,6 +21141,57 @@
     "https://www.presseportal.de/blaulicht/pm/117686/6409073"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 49.205132,
+   "lon": 8.111138,
+   "ref": "",
+   "name": "Hindenburgstraße",
+   "town": "Landau",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6412891"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.1982825,
+   "lon": 8.1123441,
+   "ref": "",
+   "name": "Burgenring",
+   "town": "Landau",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6412891"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.1982825,
+   "lon": 8.1123441,
+   "ref": "",
+   "name": "Hafenstraße",
+   "town": "Landau",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-18",
+   "last": "2026-12-18",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6412891"
+   ],
+   "prec": "town"
   },
   {
    "lat": 51.1337982,
@@ -22773,6 +23028,40 @@
     "https://www.presseportal.de/blaulicht/pm/59488/6396251"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 53.247533,
+   "lon": 10.414129,
+   "ref": "",
+   "name": "Altenbrückertorstraße",
+   "town": "Lüneburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 53.248706,
+   "lon": 10.407855,
+   "ref": "",
+   "name": "Billungsweg",
+   "town": "Lüneburg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
   },
   {
    "lat": 54.292266,
@@ -29286,6 +29575,23 @@
    "prec": "town"
   },
   {
+   "lat": 53.3470949,
+   "lon": 10.5015512,
+   "ref": "",
+   "name": "Radweg",
+   "town": "Radweg",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-17",
+   "last": "2026-12-17",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59488/6412594"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 47.999754,
    "lon": 7.8016316,
    "ref": "",
@@ -29335,6 +29641,40 @@
     "https://www.presseportal.de/blaulicht/pm/43777/6277886"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 51.337004,
+   "lon": 6.80687,
+   "ref": "",
+   "name": "Kalkumer Straße",
+   "town": "Ratingen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43777/6411844"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 51.2973261,
+   "lon": 6.8493503,
+   "ref": "A 1",
+   "name": "",
+   "town": "Ratingen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-16",
+   "last": "2026-12-16",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43777/6411844"
+   ],
+   "prec": "town"
   },
   {
    "lat": 50.573811,
