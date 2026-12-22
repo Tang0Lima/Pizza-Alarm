@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T09:27Z",
+ "generated": "2026-12-22T10:32Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -9,15 +9,15 @@
    "name": "Weinstraße",
    "town": "Oberotterbach",
    "limit": 30,
-   "count": 10,
+   "count": 12,
    "first": "2026-08-30",
-   "last": "2026-09-22",
+   "last": "2026-12-19",
    "type": "presse",
    "until": "",
    "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/6131268",
-    "https://www.presseportal.de/blaulicht/pm/117686/6231284",
-    "https://www.presseportal.de/blaulicht/pm/117686/6237788"
+    "https://www.presseportal.de/blaulicht/pm/117686/6413537",
+    "https://www.presseportal.de/blaulicht/pm/117686/6413536",
+    "https://www.presseportal.de/blaulicht/pm/117686/6131268"
    ],
    "prec": "street"
   },
@@ -37,6 +37,25 @@
     "https://www.presseportal.de/blaulicht/pm/117686/5985581",
     "https://www.presseportal.de/blaulicht/pm/117686/6000648",
     "https://www.presseportal.de/blaulicht/pm/117686/6030781"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.069298,
+   "lon": 7.970507,
+   "ref": "B 38",
+   "name": "",
+   "town": "Oberotterbach",
+   "limit": 30,
+   "count": 7,
+   "first": "2026-04-17",
+   "last": "2026-12-19",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6413537",
+    "https://www.presseportal.de/blaulicht/pm/117686/6413536",
+    "https://www.presseportal.de/blaulicht/pm/117686/6231284"
    ],
    "prec": "street"
   },
@@ -113,25 +132,6 @@
     "https://www.presseportal.de/blaulicht/pm/137462/6340292",
     "https://www.presseportal.de/blaulicht/pm/137462/6154756",
     "https://www.presseportal.de/blaulicht/pm/137462/6179424"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 49.069298,
-   "lon": 7.970507,
-   "ref": "B 38",
-   "name": "",
-   "town": "Oberotterbach",
-   "limit": 30,
-   "count": 5,
-   "first": "2026-04-17",
-   "last": "2026-09-22",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/6231284",
-    "https://www.presseportal.de/blaulicht/pm/117686/6356490",
-    "https://www.presseportal.de/blaulicht/pm/117686/6230819"
    ],
    "prec": "street"
   },
@@ -305,6 +305,25 @@
     "https://www.presseportal.de/blaulicht/pm/59488/6348770"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 52.197492,
+   "lon": 10.124071,
+   "ref": "B 1",
+   "name": "",
+   "town": "Garbolzum",
+   "limit": 50,
+   "count": 3,
+   "first": "2026-11-25",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/57621/6414788",
+    "https://www.presseportal.de/blaulicht/pm/57621/6212358",
+    "https://www.presseportal.de/blaulicht/pm/57621/6397307"
+   ],
+   "prec": "street"
   },
   {
    "lat": 49.575699,
@@ -1034,6 +1053,42 @@
    "prec": "town"
   },
   {
+   "lat": 49.203979,
+   "lon": 8.042061,
+   "ref": "",
+   "name": "Weinstraße",
+   "town": "Birkweiler",
+   "limit": 0,
+   "count": 2,
+   "first": "2025-11-12",
+   "last": "2026-12-19",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6413536",
+    "https://www.presseportal.de/blaulicht/pm/117686/6156595"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.232561,
+   "lon": 7.516049,
+   "ref": "A 61",
+   "name": "",
+   "town": "Boppard",
+   "limit": 0,
+   "count": 2,
+   "first": "2026-05-13",
+   "last": "2026-12-20",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117712/6413614",
+    "https://www.presseportal.de/blaulicht/pm/117713/6274669"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 51.209919,
    "lon": 7.567052,
    "ref": "",
@@ -1268,6 +1323,24 @@
    "prec": "town"
   },
   {
+   "lat": 50.660356,
+   "lon": 6.7753,
+   "ref": "B 266",
+   "name": "",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 2,
+   "first": "2026-03-10",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975",
+    "https://www.presseportal.de/blaulicht/pm/65841/6232609"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 50.620173,
    "lon": 11.398773,
    "ref": "B 85",
@@ -1354,24 +1427,6 @@
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117687/6256161",
     "https://www.presseportal.de/blaulicht/pm/117687/6316730"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 52.197492,
-   "lon": 10.124071,
-   "ref": "B 1",
-   "name": "",
-   "town": "Garbolzum",
-   "limit": 50,
-   "count": 2,
-   "first": "2026-11-25",
-   "last": "2026-11-25",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/57621/6212358",
-    "https://www.presseportal.de/blaulicht/pm/57621/6397307"
    ],
    "prec": "street"
   },
@@ -5350,6 +5405,74 @@
    "prec": "town"
   },
   {
+   "lat": 51.477223,
+   "lon": 6.252267,
+   "ref": "",
+   "name": "Maasstraße",
+   "town": "Auwel-Holt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65849/6414682"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 51.4566504,
+   "lon": 6.2370729,
+   "ref": "B 220",
+   "name": "",
+   "town": "Auwel-Holt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65849/6414682"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.4566504,
+   "lon": 6.2370729,
+   "ref": "",
+   "name": "Eltener Straße",
+   "town": "Auwel-Holt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65849/6414682"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.4566504,
+   "lon": 6.2370729,
+   "ref": "",
+   "name": "Klever Straße",
+   "town": "Auwel-Holt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65849/6414682"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 49.501345,
    "lon": 7.836034,
    "ref": "",
@@ -5671,6 +5794,23 @@
     "https://www.presseportal.de/blaulicht/pm/117710/6003812"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 52.8654484,
+   "lon": 9.6930195,
+   "ref": "",
+   "name": "Winsener Straße",
+   "town": "Bad Fallingbostel",
+   "limit": 50,
+   "count": 1,
+   "first": "2026-12-20",
+   "last": "2026-12-20",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/59460/6413771"
+   ],
+   "prec": "town"
   },
   {
    "lat": 50.519497,
@@ -7220,23 +7360,6 @@
    "prec": "town"
   },
   {
-   "lat": 49.203979,
-   "lon": 8.042061,
-   "ref": "",
-   "name": "Weinstraße",
-   "town": "Birkweiler",
-   "limit": 0,
-   "count": 1,
-   "first": "2025-11-12",
-   "last": "2025-11-12",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/6156595"
-   ],
-   "prec": "street"
-  },
-  {
    "lat": 49.2048302,
    "lon": 8.037022,
    "ref": "",
@@ -7475,19 +7598,53 @@
    "prec": "town"
   },
   {
-   "lat": 50.232561,
-   "lon": 7.516049,
-   "ref": "A 61",
+   "lat": 50.234956,
+   "lon": 7.57841,
+   "ref": "B 9",
+   "name": "",
+   "town": "Boppard",
+   "limit": 50,
+   "count": 1,
+   "first": "2026-12-20",
+   "last": "2026-12-20",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117712/6413614"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.2511435,
+   "lon": 7.5175605,
+   "ref": "B 50",
    "name": "",
    "town": "Boppard",
    "limit": 0,
    "count": 1,
-   "first": "2026-05-13",
-   "last": "2026-05-13",
+   "first": "2026-12-20",
+   "last": "2026-12-20",
    "type": "presse",
    "until": "",
    "links": [
-    "https://www.presseportal.de/blaulicht/pm/117713/6274669"
+    "https://www.presseportal.de/blaulicht/pm/117712/6413614"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 50.224615,
+   "lon": 7.565156,
+   "ref": "L 209",
+   "name": "",
+   "town": "Boppard",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-20",
+   "last": "2026-12-20",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117712/6413614"
    ],
    "prec": "street"
   },
@@ -11657,23 +11814,6 @@
    "prec": "street"
   },
   {
-   "lat": 50.660356,
-   "lon": 6.7753,
-   "ref": "B 266",
-   "name": "",
-   "town": "Euskirchen",
-   "limit": 0,
-   "count": 1,
-   "first": "2026-03-10",
-   "last": "2026-03-10",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/65841/6232609"
-   ],
-   "prec": "street"
-  },
-  {
    "lat": 50.659202,
    "lon": 6.787643,
    "ref": "",
@@ -11704,6 +11844,176 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/65841/6232609"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.653885,
+   "lon": 6.781643,
+   "ref": "",
+   "name": "Eifelring",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.656638,
+   "lon": 6.78779,
+   "ref": "",
+   "name": "Roitzheimer Straße",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.658349,
+   "lon": 6.788809,
+   "ref": "",
+   "name": "Parkplatz",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.667986,
+   "lon": 6.788717,
+   "ref": "",
+   "name": "Jülicher Ring",
+   "town": "Euskirchen",
+   "limit": 50,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.6612623,
+   "lon": 6.7871219,
+   "ref": "",
+   "name": "Fußgängerüberweg",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 50.651601,
+   "lon": 6.789537,
+   "ref": "",
+   "name": "Münstereifeler Straße",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.6612623,
+   "lon": 6.7871219,
+   "ref": "",
+   "name": "Überweg",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 50.6612623,
+   "lon": 6.7871219,
+   "ref": "",
+   "name": "Mülheimer Ring",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 50.626165,
+   "lon": 6.84365,
+   "ref": "L 11",
+   "name": "",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.662055,
+   "lon": 6.784047,
+   "ref": "",
+   "name": "Kirchstraße",
+   "town": "Euskirchen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65841/6414975"
    ],
    "prec": "street"
   },
@@ -13710,6 +14020,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/57621/6212358"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.1984537,
+   "lon": 10.1233894,
+   "ref": "",
+   "name": "Bremsweg",
+   "town": "Garbolzum",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-22",
+   "last": "2026-12-22",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/57621/6414788"
    ],
    "prec": "town"
   },
@@ -22329,6 +22656,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117709/6038955"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.6711439,
+   "lon": 7.7165069,
+   "ref": "",
+   "name": "Hauptstraße",
+   "town": "Lippe",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414317"
    ],
    "prec": "town"
   },
@@ -31785,6 +32129,108 @@
    "prec": "town"
   },
   {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "",
+   "name": "Schulweg",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "",
+   "name": "Blomberger Straße",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "",
+   "name": "Herforder Straße",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "L 958",
+   "name": "",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "",
+   "name": "Kirchheider Straße",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 51.8599572,
+   "lon": 8.9449025,
+   "ref": "B 1",
+   "name": "",
+   "town": "Schüler",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/12727/6414405"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 53.084804,
    "lon": 9.765833,
    "ref": "B 441",
@@ -33723,6 +34169,23 @@
    "prec": "street"
   },
   {
+   "lat": 51.400808,
+   "lon": 6.260206,
+   "ref": "",
+   "name": "Bergstraße",
+   "town": "Straelen",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-21",
+   "last": "2026-12-21",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/65849/6414682"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 51.162064,
    "lon": 10.989409,
    "ref": "B 4",
@@ -34348,6 +34811,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117686/5978001"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.5060294,
+   "lon": 13.3324534,
+   "ref": "",
+   "name": "Klingweg",
+   "town": "Telefon",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-19",
+   "last": "2026-12-19",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6413537"
    ],
    "prec": "town"
   },
