@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T10:32Z",
+ "generated": "2026-12-25T10:49Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -246,6 +246,25 @@
     "https://www.presseportal.de/blaulicht/pm/117686/6269846",
     "https://www.presseportal.de/blaulicht/pm/117686/6270380",
     "https://www.presseportal.de/blaulicht/pm/117686/6229763"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.442967,
+   "lon": 8.189642,
+   "ref": "",
+   "name": "Friedelsheimer Straße",
+   "town": "Wachenheim",
+   "limit": 30,
+   "count": 4,
+   "first": "2026-04-14",
+   "last": "2026-12-24",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6416128",
+    "https://www.presseportal.de/blaulicht/pm/117687/6282197",
+    "https://www.presseportal.de/blaulicht/pm/117687/6164069"
    ],
    "prec": "street"
   },
@@ -740,25 +759,6 @@
     "https://www.presseportal.de/blaulicht/pm/65850/6390203",
     "https://www.presseportal.de/blaulicht/pm/65850/6257083",
     "https://www.presseportal.de/blaulicht/pm/65850/6278166"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 49.442967,
-   "lon": 8.189642,
-   "ref": "",
-   "name": "Friedelsheimer Straße",
-   "town": "Wachenheim",
-   "limit": 30,
-   "count": 3,
-   "first": "2026-04-14",
-   "last": "2026-05-26",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117687/6282197",
-    "https://www.presseportal.de/blaulicht/pm/117687/6164069",
-    "https://www.presseportal.de/blaulicht/pm/117687/6255414"
    ],
    "prec": "street"
   },
@@ -5777,6 +5777,23 @@
     "https://www.presseportal.de/blaulicht/pm/117687/6010902"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 49.474928,
+   "lon": 8.175584,
+   "ref": "",
+   "name": "Weinstraße",
+   "town": "Bad Dürkheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-24",
+   "last": "2026-12-24",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6416128"
+   ],
+   "prec": "street"
   },
   {
    "lat": 50.328214,
@@ -25410,6 +25427,40 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117686/6384753"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 48.988922,
+   "lon": 8.2475747,
+   "ref": "",
+   "name": "Wörtherstraße",
+   "town": "Neuburg am Rhein",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-23",
+   "last": "2026-12-23",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6415712"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 48.992455,
+   "lon": 8.260019,
+   "ref": "L 549",
+   "name": "",
+   "town": "Neuburg am Rhein",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-23",
+   "last": "2026-12-23",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6415712"
    ],
    "prec": "street"
   },
