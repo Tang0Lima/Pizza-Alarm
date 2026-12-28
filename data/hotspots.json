@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T10:49Z",
+ "generated": "2026-12-28T11:54Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -229,6 +229,44 @@
     "https://www.presseportal.de/blaulicht/pm/117687/6056283"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 52.62671,
+   "lon": 13.280518,
+   "ref": "B 448",
+   "name": "",
+   "town": "Poser",
+   "limit": 100,
+   "count": 4,
+   "first": "2026-11-23",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43561/6417156",
+    "https://www.presseportal.de/blaulicht/pm/43561/6263941",
+    "https://www.presseportal.de/blaulicht/pm/43561/6365132"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 52.6266191,
+   "lon": 13.2806786,
+   "ref": "",
+   "name": "Spessartring",
+   "town": "Poser",
+   "limit": 0,
+   "count": 4,
+   "first": "2026-11-23",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43561/6417156",
+    "https://www.presseportal.de/blaulicht/pm/43561/6263941",
+    "https://www.presseportal.de/blaulicht/pm/43561/6365132"
+   ],
+   "prec": "town"
   },
   {
    "lat": 49.113459,
@@ -647,44 +685,6 @@
     "https://www.presseportal.de/blaulicht/pm/55625/6368100"
    ],
    "prec": "street"
-  },
-  {
-   "lat": 52.62671,
-   "lon": 13.280518,
-   "ref": "B 448",
-   "name": "",
-   "town": "Poser",
-   "limit": 100,
-   "count": 3,
-   "first": "2026-11-23",
-   "last": "2026-11-23",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/43561/6263941",
-    "https://www.presseportal.de/blaulicht/pm/43561/6365132",
-    "https://www.presseportal.de/blaulicht/pm/43561/6395743"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 52.6266191,
-   "lon": 13.2806786,
-   "ref": "",
-   "name": "Spessartring",
-   "town": "Poser",
-   "limit": 0,
-   "count": 3,
-   "first": "2026-11-23",
-   "last": "2026-11-23",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/43561/6263941",
-    "https://www.presseportal.de/blaulicht/pm/43561/6365132",
-    "https://www.presseportal.de/blaulicht/pm/43561/6395743"
-   ],
-   "prec": "town"
   },
   {
    "lat": 50.69434,
@@ -2113,6 +2113,24 @@
     "https://www.presseportal.de/blaulicht/pm/65850/6291375"
    ],
    "prec": "street"
+  },
+  {
+   "lat": 52.6266191,
+   "lon": 13.2806786,
+   "ref": "",
+   "name": "Mühlheimer Straße",
+   "town": "Poser",
+   "limit": 0,
+   "count": 2,
+   "first": "2026-04-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43561/6417156",
+    "https://www.presseportal.de/blaulicht/pm/43561/6263941"
+   ],
+   "prec": "town"
   },
   {
    "lat": 50.694909,
@@ -29395,23 +29413,6 @@
    "lat": 52.6266191,
    "lon": 13.2806786,
    "ref": "",
-   "name": "Mühlheimer Straße",
-   "town": "Poser",
-   "limit": 0,
-   "count": 1,
-   "first": "2026-04-28",
-   "last": "2026-04-28",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/43561/6263941"
-   ],
-   "prec": "town"
-  },
-  {
-   "lat": 52.6266191,
-   "lon": 13.2806786,
-   "ref": "",
    "name": "Behringstraße",
    "town": "Poser",
    "limit": 0,
@@ -29456,6 +29457,40 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/44143/6250683"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.6266191,
+   "lon": 13.2806786,
+   "ref": "S 3",
+   "name": "",
+   "town": "Poser",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43561/6417156"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.6266191,
+   "lon": 13.2806786,
+   "ref": "",
+   "name": "Hammerstraße",
+   "town": "Poser",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/43561/6417156"
    ],
    "prec": "town"
   },
