@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T11:54Z",
+ "generated": "2026-12-31T11:18Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -136,6 +136,25 @@
    "prec": "street"
   },
   {
+   "lat": 49.061092,
+   "lon": 8.203226,
+   "ref": "B 9",
+   "name": "",
+   "town": "Wörth am Rhein",
+   "limit": 0,
+   "count": 5,
+   "first": "2026-10-05",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131",
+    "https://www.presseportal.de/blaulicht/pm/117686/5994628",
+    "https://www.presseportal.de/blaulicht/pm/117686/6260293"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 54.7833021,
    "lon": 9.4333264,
    "ref": "A 659",
@@ -189,6 +208,44 @@
     "https://www.presseportal.de/blaulicht/pm/154582/6256964",
     "https://www.presseportal.de/blaulicht/pm/4969/6256974",
     "https://www.presseportal.de/blaulicht/pm/44143/6256981"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.6908214,
+   "lon": 8.0762845,
+   "ref": "L 509",
+   "name": "",
+   "town": "Ilbesheim",
+   "limit": 70,
+   "count": 4,
+   "first": "2026-09-16",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332",
+    "https://www.presseportal.de/blaulicht/pm/117686/5985704",
+    "https://www.presseportal.de/blaulicht/pm/117686/6074648"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.084631,
+   "lon": 8.263225,
+   "ref": "",
+   "name": "Buchstraße",
+   "town": "Jockgrim",
+   "limit": 30,
+   "count": 4,
+   "first": "2026-11-10",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332",
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131",
+    "https://www.presseportal.de/blaulicht/pm/117686/6351427"
    ],
    "prec": "street"
   },
@@ -307,21 +364,21 @@
    "prec": "street"
   },
   {
-   "lat": 49.061092,
-   "lon": 8.203226,
-   "ref": "B 9",
+   "lat": 49.180571,
+   "lon": 8.073874,
+   "ref": "L 509",
    "name": "",
-   "town": "Wörth am Rhein",
-   "limit": 0,
+   "town": "Wollmesheim",
+   "limit": 70,
    "count": 4,
-   "first": "2026-10-05",
-   "last": "2026-10-12",
+   "first": "2026-08-12",
+   "last": "2026-12-30",
    "type": "presse",
    "until": "",
    "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/5994628",
-    "https://www.presseportal.de/blaulicht/pm/117686/6260293",
-    "https://www.presseportal.de/blaulicht/pm/117686/6369209"
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131",
+    "https://www.presseportal.de/blaulicht/pm/117686/6397480",
+    "https://www.presseportal.de/blaulicht/pm/117686/6259291"
    ],
    "prec": "street"
   },
@@ -459,21 +516,21 @@
    "prec": "street"
   },
   {
-   "lat": 49.6908214,
-   "lon": 8.0762845,
-   "ref": "L 509",
-   "name": "",
-   "town": "Ilbesheim",
-   "limit": 70,
+   "lat": 50.6867695,
+   "lon": 10.9142385,
+   "ref": "",
+   "name": "Bremsweg",
+   "town": "Ilmenau",
+   "limit": 0,
    "count": 3,
-   "first": "2026-09-16",
-   "last": "2026-09-16",
+   "first": "2026-03-17",
+   "last": "2026-12-29",
    "type": "presse",
    "until": "",
    "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/5985704",
-    "https://www.presseportal.de/blaulicht/pm/117686/6074648",
-    "https://www.presseportal.de/blaulicht/pm/117686/6353204"
+    "https://www.presseportal.de/blaulicht/pm/126721/6417569",
+    "https://www.presseportal.de/blaulicht/pm/126721/6150914",
+    "https://www.presseportal.de/blaulicht/pm/126721/6237066"
    ],
    "prec": "town"
   },
@@ -778,25 +835,6 @@
     "https://www.presseportal.de/blaulicht/pm/117697/6396426",
     "https://www.presseportal.de/blaulicht/pm/117697/6329548",
     "https://www.presseportal.de/blaulicht/pm/117697/6376309"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 49.180571,
-   "lon": 8.073874,
-   "ref": "L 509",
-   "name": "",
-   "town": "Wollmesheim",
-   "limit": 70,
-   "count": 3,
-   "first": "2026-08-12",
-   "last": "2026-11-25",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/6397480",
-    "https://www.presseportal.de/blaulicht/pm/117686/6259291",
-    "https://www.presseportal.de/blaulicht/pm/117686/6331712"
    ],
    "prec": "street"
   },
@@ -1629,24 +1667,6 @@
    "prec": "town"
   },
   {
-   "lat": 50.6867695,
-   "lon": 10.9142385,
-   "ref": "",
-   "name": "Bremsweg",
-   "town": "Ilmenau",
-   "limit": 0,
-   "count": 2,
-   "first": "2026-03-17",
-   "last": "2026-03-17",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/126721/6150914",
-    "https://www.presseportal.de/blaulicht/pm/126721/6237066"
-   ],
-   "prec": "town"
-  },
-  {
    "lat": 49.135472,
    "lon": 8.079584,
    "ref": "B 38",
@@ -1679,24 +1699,6 @@
    "links": [
     "https://www.presseportal.de/blaulicht/pm/126722/6291822",
     "https://www.presseportal.de/blaulicht/pm/126722/6340295"
-   ],
-   "prec": "street"
-  },
-  {
-   "lat": 49.084631,
-   "lon": 8.263225,
-   "ref": "",
-   "name": "Buchstraße",
-   "town": "Jockgrim",
-   "limit": 30,
-   "count": 2,
-   "first": "2026-11-10",
-   "last": "2026-11-10",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117686/6351427",
-    "https://www.presseportal.de/blaulicht/pm/117686/6387592"
    ],
    "prec": "street"
   },
@@ -1822,6 +1824,42 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117687/6009090",
+    "https://www.presseportal.de/blaulicht/pm/117687/6011657"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.1425069,
+   "lon": 11.656195,
+   "ref": "L 516",
+   "name": "",
+   "town": "Lambrecht",
+   "limit": 0,
+   "count": 2,
+   "first": "2025-04-11",
+   "last": "2026-12-31",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418627",
+    "https://www.presseportal.de/blaulicht/pm/117687/6011657"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.1425069,
+   "lon": 11.656195,
+   "ref": "K 21",
+   "name": "",
+   "town": "Lambrecht",
+   "limit": 0,
+   "count": 2,
+   "first": "2025-04-11",
+   "last": "2026-12-31",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418627",
     "https://www.presseportal.de/blaulicht/pm/117687/6011657"
    ],
    "prec": "town"
@@ -5946,6 +5984,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/57922/6035166"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 51.986726,
+   "lon": 9.240534,
+   "ref": "",
+   "name": "Kampstraße",
+   "town": "Bad Pyrmont",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/57895/6417233"
    ],
    "prec": "street"
   },
@@ -11526,6 +11581,23 @@
    "prec": "street"
   },
   {
+   "lat": 51.002446,
+   "lon": 11.020682,
+   "ref": "",
+   "name": "Riethstraße",
+   "town": "Erfurt",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126719/6418372"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 51.0319265,
    "lon": 10.9971815,
    "ref": "",
@@ -15640,6 +15712,40 @@
    "prec": "street"
   },
   {
+   "lat": 52.104621,
+   "lon": 9.377228,
+   "ref": "",
+   "name": "Springer Landstraße",
+   "town": "Hameln",
+   "limit": 20,
+   "count": 1,
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/57895/6417233"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 52.104198,
+   "lon": 9.361446,
+   "ref": "B 217",
+   "name": "",
+   "town": "Hameln",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-28",
+   "last": "2026-12-28",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/57895/6417233"
+   ],
+   "prec": "street"
+  },
+  {
    "lat": 50.131639,
    "lon": 8.91611,
    "ref": "",
@@ -18360,6 +18466,74 @@
    "prec": "town"
   },
   {
+   "lat": 49.6908214,
+   "lon": 8.0762845,
+   "ref": "",
+   "name": "Kuhardter Straße",
+   "town": "Ilbesheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.6908214,
+   "lon": 8.0762845,
+   "ref": "",
+   "name": "Nordring",
+   "town": "Ilbesheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.6908214,
+   "lon": 8.0762845,
+   "ref": "",
+   "name": "Ostring",
+   "town": "Ilbesheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.6908214,
+   "lon": 8.0762845,
+   "ref": "",
+   "name": "Haardtstraße",
+   "town": "Ilbesheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332"
+   ],
+   "prec": "town"
+  },
+  {
    "lat": 50.684807,
    "lon": 10.919029,
    "ref": "",
@@ -18509,6 +18683,57 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/126721/6023973"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.696221,
+   "lon": 10.918117,
+   "ref": "",
+   "name": "Ziolkowskistraße",
+   "town": "Ilmenau",
+   "limit": 30,
+   "count": 1,
+   "first": "2026-12-29",
+   "last": "2026-12-29",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126721/6417569"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.68282,
+   "lon": 10.916574,
+   "ref": "L 2147",
+   "name": "",
+   "town": "Ilmenau",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-29",
+   "last": "2026-12-29",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126721/6417569"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 50.698481,
+   "lon": 10.927097,
+   "ref": "",
+   "name": "Stadtweg",
+   "town": "Ilmenau",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-29",
+   "last": "2026-12-29",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/126721/6417569"
    ],
    "prec": "street"
   },
@@ -19225,6 +19450,57 @@
     "https://www.presseportal.de/blaulicht/pm/117686/5980172"
    ],
    "prec": "town"
+  },
+  {
+   "lat": 49.0950751,
+   "lon": 8.276964,
+   "ref": "",
+   "name": "Nordring",
+   "town": "Jockgrim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.0950751,
+   "lon": 8.276964,
+   "ref": "",
+   "name": "Ostring",
+   "town": "Jockgrim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 49.114782,
+   "lon": 8.268599,
+   "ref": "",
+   "name": "Haardtstraße",
+   "town": "Jockgrim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418131"
+   ],
+   "prec": "street"
   },
   {
    "lat": 51.1115278,
@@ -20997,40 +21273,6 @@
   {
    "lat": 52.1425069,
    "lon": 11.656195,
-   "ref": "L 516",
-   "name": "",
-   "town": "Lambrecht",
-   "limit": 0,
-   "count": 1,
-   "first": "2025-04-11",
-   "last": "2025-04-11",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117687/6011657"
-   ],
-   "prec": "town"
-  },
-  {
-   "lat": 52.1425069,
-   "lon": 11.656195,
-   "ref": "K 21",
-   "name": "",
-   "town": "Lambrecht",
-   "limit": 0,
-   "count": 1,
-   "first": "2025-04-11",
-   "last": "2025-04-11",
-   "type": "presse",
-   "until": "",
-   "links": [
-    "https://www.presseportal.de/blaulicht/pm/117687/6011657"
-   ],
-   "prec": "town"
-  },
-  {
-   "lat": 52.1425069,
-   "lon": 11.656195,
    "ref": "",
    "name": "Hauptstraße",
    "town": "Lambrecht",
@@ -21195,6 +21437,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117687/6009088"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 52.1425069,
+   "lon": 11.656195,
+   "ref": "B 38",
+   "name": "",
+   "town": "Lambrecht",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-31",
+   "last": "2026-12-31",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418627"
    ],
    "prec": "town"
   },
@@ -31140,6 +31399,23 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117686/6014551"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 49.152788,
+   "lon": 8.293315,
+   "ref": "L 553",
+   "name": "",
+   "town": "Rülzheim",
+   "limit": 0,
+   "count": 1,
+   "first": "2026-12-30",
+   "last": "2026-12-30",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117686/6418332"
    ],
    "prec": "street"
   },
