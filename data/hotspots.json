@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T11:18Z",
+ "generated": "2027-01-01T11:27Z",
  "source": "Pressemeldungen der Polizei via presseportal.de (nur Fakten: Ort, Straße, Datum)",
  "items": [
   {
@@ -22695,6 +22695,74 @@
    "until": "",
    "links": [
     "https://www.presseportal.de/blaulicht/pm/117687/6255414"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 53.7651998,
+   "lon": 13.0225848,
+   "ref": "B 38",
+   "name": "",
+   "town": "Lindenberg",
+   "limit": 0,
+   "count": 1,
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418787"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 53.7651998,
+   "lon": 13.0225848,
+   "ref": "L 516",
+   "name": "",
+   "town": "Lindenberg",
+   "limit": 0,
+   "count": 1,
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418787"
+   ],
+   "prec": "town"
+  },
+  {
+   "lat": 53.76678,
+   "lon": 13.020451,
+   "ref": "K 21",
+   "name": "",
+   "town": "Lindenberg",
+   "limit": 0,
+   "count": 1,
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418787"
+   ],
+   "prec": "street"
+  },
+  {
+   "lat": 53.7651998,
+   "lon": 13.0225848,
+   "ref": "",
+   "name": "Weinstraße",
+   "town": "Lindenberg",
+   "limit": 0,
+   "count": 1,
+   "first": "2027-01-01",
+   "last": "2027-01-01",
+   "type": "presse",
+   "until": "",
+   "links": [
+    "https://www.presseportal.de/blaulicht/pm/117687/6418787"
    ],
    "prec": "town"
   },
